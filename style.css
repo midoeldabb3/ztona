@@ -405,7 +405,7 @@ body.review .zlist li{font-size:14.8px}
 .dg-badge-ok{fill:var(--emerald-soft);stroke:none}
 .dg-ok{fill:var(--emerald);font-weight:700}
 .dg-dot{fill:var(--gold)}
-.dg-furnace{fill:color-mix(in srgb,var(--card) 55%,transparent);stroke:var(--line-strong);stroke-width:1.4}
+.dg-furnace{fill:color-mix(in srgb,var(--emerald) 7%,var(--card));stroke:var(--line-strong);stroke-width:1.5}
 .dg-eq{fill:var(--gold)}
 .dg-atom{fill:var(--emerald-2);opacity:.8}
 .dg-atom.sm{fill:var(--gold);opacity:.95}
