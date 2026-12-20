@@ -315,8 +315,9 @@
       var ex = el("div", "block explain");
       ex.innerHTML = '<div class="block-head">' + ico("book") + "<h3>الشرح بالعامية</h3></div>" +
         l.explain.map(function (b) {
-          var flag = b.flag ? '<p class="ex-flag">' + b.flag + "</p>" : "";
-          return flag + "<h4>" + b.h + "</h4><p>" + b.p + "</p>";
+          var inner = "<h4>" + b.h + "</h4>" + (b.flag ? '<p class="ex-flag">' + b.flag + "</p>" : "") + "<p>" + b.p + "</p>";
+          /* الفقرة اللي فيها علامة بتتقفل في كارت لوحدها عشان العلامة تبان تابعة ليها */
+          return b.flag ? '<div class="ex-note">' + inner + "</div>" : inner;
         }).join("");
       sec.appendChild(ex);
     }
