@@ -264,36 +264,51 @@
       "</div>";
     sec.appendChild(head);
 
-    /* الزتونة */
+    /* الزتونة — كل نقطة: رسمة → النقطة → القاعدة جت منين → مثال محلول → اشرحها بكلامك */
     var figs = l.figures || [];
     var figByPoint = {};
-    figs.forEach(function (f, fi) { figByPoint[f.point] = { n: fi + 1, id: f.id }; });
+    figs.forEach(function (f, fi) { figByPoint[f.point] = { n: fi + 1, f: f }; });
 
     var z = el("div", "block ztona");
-    z.innerHTML =
-      '<div class="block-head">' + ico("spark") + "<h3>الزتونة</h3><p class=\"hint\">" + ar(l.ztona.length) + " نقطة تُحفظ</p></div>" +
-      '<ol class="zlist">' + l.ztona.map(function (t, ti) {
-        var fg = figByPoint[ti + 1];
-        var badge = fg ? ' <a class="zfig" href="#fig-' + fg.id + '">مخطط ' + ar(fg.n) + "</a>" : "";
-        return "<li>" + t + badge + "</li>";
-      }).join("") + "</ol>";
+    var zh = '<div class="block-head">' + ico("spark") + "<h3>الزتونة</h3><p class=\"hint\">" + ar(l.ztona.length) + " نقطة تُحفظ</p></div><ol class=\"zlist\">";
+    zh += l.ztona.map(function (t, ti) {
+      var rich = typeof t === "object" && t !== null;
+      var txt = rich ? t.t : t;
+      var fg = figByPoint[ti + 1];
+      var figHtml = "";
+      if (fg) {
+        figHtml = '<figure class="fig zp-fig" id="fig-' + fg.f.id + '">' +
+          '<figcaption class="fig-head"><span class="fig-num">مخطط ' + ar(fg.n) + '</span>' +
+          '<span class="fig-title">' + fg.f.title + '</span></figcaption>' +
+          '<div class="fig-canvas">' + fg.f.svg + '</div>' +
+          '<p class="fig-cap">' + fg.f.caption + '</p></figure>';
+      }
+      var extra = "";
+      if (rich) {
+        if (t.why) extra += '<div class="zp-why"><span class="zp-lbl">' + ico("spark") + 'القاعدة جت منين؟</span><p>' + t.why + '</p></div>';
+        if (t.ex) {
+          extra += '<details class="zp-ex"><summary>مثال محلول على نمط الامتحان</summary><div class="zp-body">' +
+            '<p class="zp-q">' + t.ex.q + '</p><ol>' + (t.ex.steps || []).map(function (s) { return "<li>" + s + "</li>"; }).join("") + '</ol>' +
+            '<p class="zp-a">الإجابة: ' + t.ex.a + '</p></div></details>';
+        }
+        if (t.ask) {
+          extra += '<div class="zp-ask"><span class="zp-lbl">اشرحها بكلامك</span><p class="zp-q">' + t.ask + '</p>' +
+            '<textarea class="ask-box" rows="2" data-k="' + l.id + ':' + (ti + 1) + '" placeholder="اكتب الفكرة بأسلوبك…"></textarea>' +
+            (t.ans ? '<details class="zp-ans"><summary>شوف إجابة نموذجية</summary><div class="zp-body"><p>' + t.ans + '</p></div></details>' : '') +
+            '</div>';
+        }
+      }
+      return '<li class="zpoint' + (rich ? ' rich' : '') + '"><div class="zp-head"><span class="zp-num">' + ar(ti + 1) + '</span><p class="zp-text">' + txt + '</p></div>' + figHtml + extra + "</li>";
+    }).join("");
+    zh += "</ol>";
+    z.innerHTML = zh;
     sec.appendChild(z);
 
-    /* المخططات */
-    if (figs.length) {
-      var fb = el("div", "block figs");
-      fb.innerHTML =
-        '<div class="block-head">' + ico("layers") + "<h3>المخططات</h3><p class=\"hint\">" + ar(figs.length) + " مخطط مربوط بالزتونة</p></div>" +
-        '<div class="fig-grid">' + figs.map(function (f, fi) {
-          return '<figure class="fig" id="fig-' + f.id + '">' +
-            '<figcaption class="fig-head"><span class="fig-num">مخطط ' + ar(fi + 1) + '</span>' +
-            '<span class="fig-title">' + f.title + '</span>' +
-            '<span class="fig-ref">للنقطة ' + ar(f.point) + '</span></figcaption>' +
-            '<div class="fig-canvas">' + f.svg + '</div>' +
-            '<p class="fig-cap">' + f.caption + '</p></figure>';
-        }).join("") + "</div>";
-      sec.appendChild(fb);
-    }
+    z.querySelectorAll(".ask-box").forEach(function (ta) {
+      var k = "ztona.ask.v1:" + ta.getAttribute("data-k");
+      try { var v = localStorage.getItem(k); if (v) ta.value = v; } catch (e) {}
+      ta.addEventListener("input", function () { try { localStorage.setItem(k, ta.value); } catch (e) {} });
+    });
 
     /* الشرح */
     if (l.explain && l.explain.length) {
@@ -739,7 +754,7 @@
           return '<article class="rev">' +
             '<div class="rev-q"><span class="qx-n">' + ar(i + 1) + "</span><p>" + item.q + "</p></div>" +
             '<div class="rev-line bad"><span class="mark x">✕</span><span><b>إجابتك:</b> ' + pickTxt + "</span></div>" +
-            (owhy ? '<p class="rev-why-opt">' + owhy + "</p>" : "") +
+            (owhy ? '<p class="rev-why-opt"><b>إجابتك غلط لأن:</b> ' + owhy + "</p>" : "") +
             '<div class="rev-line good"><span class="mark v">✓</span><span><b>الصح:</b> ' + item.o[item.a] + "</span></div>" +
             '<p class="rev-why">' + item.why + "</p>" +
             '<a class="rev-link" href="#/unit/' + unit.id + '#' + lesson.id + '">راجع الدرس</a>' +
