@@ -113,10 +113,11 @@
     var txt = document.getElementById("progressText");
     if (!chip) return;
     if (!unit) { chip.hidden = true; return; }
-    chip.hidden = false;
     var total = (unit.lessons || []).length || 1;
     var done = unitDoneCount(unit);
     var pct = Math.round((done / total) * 100);
+    // الدايرة بتظهر بس لما يبقى فيه تقدم فعلي — صفر% كانت بتبان كأنها عنصر لسه محمّلش
+    chip.hidden = pct === 0;
     if (ring) ring.style.strokeDashoffset = String(97.4 - (97.4 * pct) / 100);
     if (txt) txt.textContent = ar(pct) + "٪";
   }
