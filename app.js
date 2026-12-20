@@ -405,9 +405,12 @@
     foot.appendChild(cnt);
     sec.appendChild(foot);
 
-    sec.querySelectorAll(".block, .fig").forEach(function (n, ni) {
+    var revN = 0;
+    sec.querySelectorAll(".block, .fig").forEach(function (n) {
+      if (revN >= 3) return;
       n.classList.add("reveal");
-      n.style.transitionDelay = (ni % 5) * 45 + "ms";
+      n.style.transitionDelay = revN * 60 + "ms";
+      revN++;
     });
 
     return sec;
@@ -441,7 +444,13 @@
     }, { rootMargin: "0px 0px -40px 0px", threshold: 0 });
     items.forEach(function (n) { io.observe(n); });
     // safety net: nothing stays hidden even if the observer misses
-    setTimeout(function () { items.forEach(function (n) { n.classList.add("in"); }); }, 1400);
+    setTimeout(function () {
+      items.forEach(function (n) {
+        if (n.classList.contains("in")) return;
+        n.style.transition = "none";
+        n.classList.add("in");
+      });
+    }, 1400);
   }
 
   function wireQuizzes() {
@@ -534,6 +543,15 @@
   }
   function stopTick() { if (examTick) { clearInterval(examTick); examTick = null; } }
 
+  /* قفزة فورية لأول الصفحة — من غير smooth عشان متبقاش بطيئة */
+  function jumpTop() {
+    var de = document.documentElement;
+    var prev = de.style.scrollBehavior;
+    de.style.scrollBehavior = "auto";
+    window.scrollTo(0, 0);
+    if (prev) { de.style.scrollBehavior = prev; } else { de.style.removeProperty("scroll-behavior"); }
+  }
+
   function examKey(unit, lessonId) { return unit.id + ":" + lessonId; }
 
   function gradeExam(rec, lesson, now) {
@@ -601,6 +619,7 @@
       all[key] = { startedAt: now, endsAt: now + 20 * 60 * 1000, answers: {}, submitted: false };
       saveExams(all);
       renderExam(state.unit, lesson.id);
+      jumpTop();
     });
   }
 
@@ -710,10 +729,12 @@
       all[key] = gradeExam(rec, lesson, Date.now());
       saveExams(all);
       renderExam(state.unit, lesson.id);
+      jumpTop();
     });
   }
 
   function examResult(unit, lesson, rec, key) {
+    jumpTop();
     var pct = Math.round((rec.score / rec.total) * 100);
     var wrong = [];
     lesson.exam.forEach(function (item, i) {
@@ -775,6 +796,7 @@
       delete all[key];
       saveExams(all);
       renderExam(state.unit, lesson.id);
+      jumpTop();
     });
   }
 
