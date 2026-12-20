@@ -552,3 +552,32 @@ html[data-theme="dark"] .rev-line.good{color:var(--emerald-2)}
   .res-ring strong{font-size:28px}
   .exam-foot{padding:8px 10px}
 }
+
+/* ===== نقاط الزتونة: أربع طبقات ===== */
+.zlist li.zpoint{display:block;padding:14px 14px 12px}
+.zlist li.zpoint::before{display:none}
+.zp-head{display:flex;gap:10px;align-items:flex-start}
+.zp-num{flex:0 0 auto;width:24px;height:24px;border-radius:8px;background:var(--emerald-soft);color:var(--emerald);font-weight:700;font-size:12.5px;display:grid;place-items:center;margin-top:3px}
+.zp-text{margin:0;font-size:15px;line-height:1.85}
+.zp-fig{margin:12px 0 4px}
+.zp-why{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--emerald-soft);border:1px solid var(--line)}
+.zp-lbl{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--emerald);letter-spacing:.2px}
+.zp-why p{margin:6px 0 0;font-size:14px;line-height:1.9;color:var(--ink)}
+.zp-ex,.zp-ans{margin-top:10px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper-2)}
+.zp-ex>summary,.zp-ans>summary{cursor:pointer;padding:10px 12px;font-size:13px;font-weight:600;color:var(--emerald);list-style:none;display:flex;align-items:center;gap:8px}
+.zp-ex>summary::-webkit-details-marker,.zp-ans>summary::-webkit-details-marker{display:none}
+.zp-ex>summary::after,.zp-ans>summary::after{content:"+";margin-right:auto;color:var(--gold);font-weight:700}
+.zp-ex[open]>summary::after,.zp-ans[open]>summary::after{content:"−"}
+.zp-body{padding:0 12px 12px}
+.zp-q{margin:0;font-size:14px;line-height:1.85}
+.zp-ex ol{margin:8px 0;padding-inline-start:18px;font-size:13.6px;line-height:1.9}
+.zp-a{margin:8px 0 0;font-size:13.6px;font-weight:600;color:var(--emerald)}
+.zp-ask{margin-top:10px;padding:10px 12px;border-radius:12px;border:1px dashed var(--line-strong)}
+.ask-box{width:100%;margin-top:8px;padding:10px;border-radius:10px;border:1px solid var(--line-strong);background:var(--paper-2);font-family:inherit;font-size:13.5px;line-height:1.7;resize:vertical;color:var(--ink);box-sizing:border-box}
+.ask-box:focus{outline:2px solid var(--emerald-soft);outline-offset:1px}
+@media(min-width:820px){.zlist:has(li.rich){grid-template-columns:1fr}}
+@media(max-width:520px){
+  .zp-text{font-size:14.2px}
+  .zp-why p,.zp-q{font-size:13.4px}
+  .zp-ex ol,.zp-a{font-size:13px}
+}
