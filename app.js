@@ -351,9 +351,9 @@
     if (l.ores && l.ores.length) {
       var or = el("div", "block ores-block");
       or.innerHTML = '<div class="block-head">' + ico("layers") + "<h3>خامات الحديد</h3></div>" +
-        '<div class="table-wrap"><table><thead><tr><th>الخام</th><th>الصيغة</th><th>نسبة الحديد</th><th>أماكن وجوده في مصر</th></tr></thead><tbody>' +
+        '<div class="table-wrap"><table class="ores-3"><thead><tr><th>الخام</th><th>الصيغة</th><th>نسبة الحديد</th></tr></thead><tbody>' +
         l.ores.map(function (o) {
-          return '<tr><td data-label="الخام">' + o.name + '</td><td class="ltr formula-cell" data-label="الصيغة">' + o.formula + '</td><td class="ltr pct-cell" data-label="نسبة الحديد">' + o.pct + '</td><td data-label="أماكن وجوده في مصر">' + o.place.replace(/، /g, "،<br>") + "</td></tr>";
+          return '<tr><td data-label="الخام">' + o.name + '</td><td class="ltr formula-cell" data-label="الصيغة">' + o.formula + '</td><td class="ltr pct-cell" data-label="نسبة الحديد">' + o.pct + "</td></tr>";
         }).join("") + "</tbody></table></div>";
       sec.appendChild(or);
     }
@@ -517,7 +517,7 @@
     });
     var narrow = window.matchMedia("(max-width:560px)").matches;
     app.querySelectorAll(".table-wrap table").forEach(function (t) {
-      t.classList.toggle("stacked", narrow);
+      t.classList.toggle("stacked", narrow && !t.classList.contains("ores-3"));
       if (narrow && !t.dataset.labelled) {
         var heads = [].slice.call(t.querySelectorAll("thead th")).map(function (h) { return h.textContent.trim(); });
         t.querySelectorAll("tbody tr").forEach(function (tr) {
