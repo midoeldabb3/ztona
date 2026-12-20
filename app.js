@@ -546,10 +546,13 @@
   /* قفزة فورية لأول الصفحة — من غير smooth عشان متبقاش بطيئة */
   function jumpTop() {
     var de = document.documentElement;
-    var prev = de.style.scrollBehavior;
     de.style.scrollBehavior = "auto";
     window.scrollTo(0, 0);
-    if (prev) { de.style.scrollBehavior = prev; } else { de.style.removeProperty("scroll-behavior"); }
+    /* مرة تانية بعد أول فريم: المتصفح أحيانًا يزحزح الصفحة شوية بعد إعادة الرسم */
+    requestAnimationFrame(function () {
+      window.scrollTo(0, 0);
+      de.style.removeProperty("scroll-behavior");
+    });
   }
 
   function examKey(unit, lessonId) { return unit.id + ":" + lessonId; }
