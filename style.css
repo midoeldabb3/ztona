@@ -640,3 +640,7 @@ html[data-theme="dark"] .rev-line.good{color:var(--emerald-2)}
   background:color-mix(in srgb,var(--card) 70%,transparent);
   border:1px solid color-mix(in srgb,var(--gold) 38%,transparent);
 }
+
+.footer-links{margin:10px 0 0}
+.footer-links a{display:inline-block;padding:8px 14px;border:1px solid var(--line-strong);border-radius:999px;font-size:12.6px;font-weight:600;text-decoration:none;color:var(--ink)}
+.footer-links a:hover{border-color:var(--emerald)}
