@@ -369,6 +369,42 @@
       sec.appendChild(us);
     }
 
+    /* تمرين التوصيل (جدول الكتاب) */
+    if (l.match && l.match.elements && l.match.elements.length) {
+      var mt = el("div", "block match-block");
+      var h = '<div class="block-head">' + ico("check") + "<h3>" + (l.match.title || "تمرين توصيل") + "</h3>" +
+        (l.match.note ? '<p class="hint">' + l.match.note + "</p>" : "") + "</div>";
+      h += '<div class="match-table">';
+      h += '<div class="match-row match-head"><span class="c1">العنصر</span><span class="c2">التركيب الإلكتروني</span></div>';
+      h += l.match.elements.map(function (m, mi) {
+        var opts = '<option value="">— اختر —</option>' + l.match.structures.map(function (st) {
+          return '<option value="' + st.k + '">' + st.k + ") " + st.v + "</option>";
+        }).join("");
+        return '<div class="match-row" data-ans="' + m.ans + '"><span class="c1"><b>' + m.n + "</b> " + m.el +
+          ' <span class="ltr z">' + m.z + '</span></span><span class="c2"><select class="match-sel" aria-label="تركيب ' + m.el + '">' + opts + "</select></span></div>";
+      }).join("");
+      h += "</div>";
+      h += '<button class="btn match-check" type="button">صحّح التوصيل</button><p class="match-out" role="status"></p>';
+      h += '<div class="match-uses"><h4>عمود التركيب الإلكتروني (ب) زي ما هو في الكتاب</h4><ul class="use-list struct-list">' +
+        l.match.structures.map(function (st) { return '<li><span class="r">' + st.k + "</span> <span class=\"ltr\">" + st.v + "</span></li>"; }).join("") + "</ul></div>";
+      h += '<div class="match-uses"><h4>عمود الاستخدامات (ج) زي ما هو في الكتاب</h4><ol class="use-list">' +
+        l.match.uses.map(function (u) { return '<li><span class="r">' + u.r + "</span> " + u.t + "</li>"; }).join("") + "</ol></div>";
+      mt.innerHTML = h;
+      mt.querySelector(".match-check").addEventListener("click", function () {
+        var rows = mt.querySelectorAll(".match-row[data-ans]"), ok = 0;
+        for (var i = 0; i < rows.length; i++) {
+          var sel = rows[i].querySelector("select");
+          var good = sel.value === rows[i].getAttribute("data-ans");
+          rows[i].classList.toggle("is-ok", good);
+          rows[i].classList.toggle("is-bad", !good && sel.value !== "");
+          if (good) ok++;
+        }
+        var out = mt.querySelector(".match-out");
+        out.textContent = "صح " + ar(ok) + " من " + ar(rows.length) + (ok === rows.length ? " — تمام" : "");
+      });
+      sec.appendChild(mt);
+    }
+
     /* أهم النقاط */
     if (l.keyPoints && l.keyPoints.length) {
       var kp = el("div", "block");
