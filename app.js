@@ -435,10 +435,35 @@
   }
 
   /* ---------- wiring ---------- */
+  /* الأنيميشن تحسين اختياري: من غير JS كل حاجة ظاهرة، والكلاس ده بيقول للـCSS إن JS شغال */
+  function markAnimOn() { document.documentElement.classList.add("anim-on"); }
+
+  /* المخططات: بنأجل رسم الخطوط للمخططات اللي تحت الشاشة بس، ولو أي مخطط ماوصلش
+     ليه observer بنشيل التأجيل فيظهر كامل */
+  function wireFigures() {
+    var figs = app.querySelectorAll(".fig");
+    if (!figs.length || !("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { rootMargin: "0px 0px -20px 0px", threshold: 0 });
+    figs.forEach(function (f) {
+      if (f.getBoundingClientRect().top > window.innerHeight * 0.95) {
+        f.classList.add("anim");
+        io.observe(f);
+      }
+    });
+    setTimeout(function () {
+      figs.forEach(function (f) { if (!f.classList.contains("in")) f.classList.remove("anim"); });
+    }, 2000);
+  }
+
   function revealAll() {
     var items = app.querySelectorAll(".reveal");
     if (!("IntersectionObserver" in window)) {
       items.forEach(function (n) { n.classList.add("in"); });
+      wireFigures();
       return;
     }
     var io = new IntersectionObserver(function (entries) {
@@ -455,6 +480,7 @@
         n.classList.add("in");
       });
     }, 1400);
+    wireFigures();
   }
 
   function wireQuizzes() {
@@ -808,6 +834,7 @@
   }
 
   function boot() {
+    markAnimOn();
     initTheme();
     initReview();
     loadDone();
