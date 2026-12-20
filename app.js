@@ -367,6 +367,8 @@
       });
     }, { rootMargin: "0px 0px -40px 0px", threshold: 0 });
     items.forEach(function (n) { io.observe(n); });
+    // safety net: nothing stays hidden even if the observer misses
+    setTimeout(function () { items.forEach(function (n) { n.classList.add("in"); }); }, 1400);
   }
 
   function wireQuizzes() {
