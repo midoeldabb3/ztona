@@ -55,6 +55,8 @@ button{font-family:inherit}
 
 /* ambient background */
 .orbs{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+/* على الموبايل: طبقة الخلفية الثابتة بتسبب مربعات فاضية أثناء السكرول، فبنشيلها */
+@media(max-width:819px){.orbs{display:none}}
 .orb{position:absolute;border-radius:50%;opacity:.55}
 @media(min-width:820px) and (prefers-reduced-motion:no-preference){
   .orb{animation:float 22s var(--ease) infinite alternate}
