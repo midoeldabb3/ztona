@@ -494,6 +494,9 @@
       .concat(Array.prototype.slice.call(app.querySelectorAll(".eq .formula"))
         .map(function (n) { return { el: n, cls: "will-anim" }; }));
     if (!targets.length || !("IntersectionObserver" in window)) return;
+    var hashLid = (location.hash.split("/")[3] || "");
+    var startLink = links.filter(function (a) { return a.dataset.lesson === hashLid; })[0] || links[0];
+    if (startLink) startLink.classList.add("active");
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
