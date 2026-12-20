@@ -431,8 +431,8 @@ html.anim-on .fig.anim.in .diagram [pathLength]{stroke-dashoffset:0}
 
 /* equation tokens */
 .eq .formula .tok{display:inline-block}
-html.anim-on .eq .formula .tok{opacity:0;transform:translateY(5px);transition:opacity .4s var(--ease),transform .4s var(--ease);transition-delay:var(--t,0ms)}
-html.anim-on .block.in .eq .formula .tok,html.anim-on .eq .formula.in .tok{opacity:1;transform:none}
+html.anim-on .eq .formula.will-anim .tok{opacity:0;transform:translateY(5px);transition:opacity .4s var(--ease),transform .4s var(--ease);transition-delay:var(--t,0ms)}
+html.anim-on .eq .formula.will-anim.in .tok{opacity:1;transform:none}
 
 /* 360px polish */
 @media(max-width:420px){
