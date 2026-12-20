@@ -473,7 +473,7 @@
       targets.forEach(function (t) {
         if (!t.el.classList.contains("in")) t.el.classList.remove(t.cls);
       });
-    }, 2000);
+    }, 800);
   }
 
   function revealAll() {

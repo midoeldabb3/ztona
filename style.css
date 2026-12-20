@@ -182,7 +182,7 @@ html[data-theme="dark"] .pill.ready{color:var(--emerald-2)}
 .unit-hero .tagline{color:var(--muted);max-width:640px;margin:0;font-size:14.5px}
 
 .lesson-nav{
-  position:sticky;top:60px;z-index:30;
+  position:static;z-index:auto;
   display:flex;gap:8px;overflow-x:auto;padding:10px 0;margin:18px 0 6px;
   background:linear-gradient(to bottom,var(--paper) 55%,transparent);
   scrollbar-width:none;
@@ -279,7 +279,8 @@ html[data-theme="dark"] .use .el{color:var(--emerald-2)}
 .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius-sm)}
 table{border-collapse:collapse;width:100%;font-size:13.4px;min-width:520px}
 th,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line)}
-th{background:color-mix(in srgb,var(--emerald) 8%,transparent);font-weight:600;font-size:12.5px;color:var(--ink)}
+th{background:color-mix(in srgb,var(--emerald) 14%,var(--card));font-weight:700;font-size:12.5px;color:var(--ink);border-bottom:1px solid color-mix(in srgb,var(--emerald) 30%,var(--line))}
+html[data-theme="dark"] th{background:color-mix(in srgb,var(--emerald) 22%,var(--card));color:#f3efe2}
 tbody tr:last-child td{border-bottom:none}
 td.ltr{direction:ltr;text-align:right;font-weight:500}
 
@@ -353,8 +354,7 @@ body.review .zlist li{font-size:14.8px}
 
 /* reveal animation */
 .reveal{opacity:1;transform:none}
-html.anim-on .reveal{opacity:0;transform:translateY(12px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
-html.anim-on .reveal.in{opacity:1;transform:none}
+/* مفيش أي إخفاء للمحتوى — الحركة بقت على العناصر الرسومية بس */
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}
@@ -420,6 +420,12 @@ html.anim-on .reveal.in{opacity:1;transform:none}
 .dg-spark.gold{stroke:var(--gold)}
 .dg-dash{stroke:var(--line-strong);stroke-dasharray:3 3;fill:none}
 .dg-sample{stroke:var(--line-strong);stroke-width:1}
+
+/* توحيد مقاسات خطوط المخططات وسماكة الخطوط في كل المخططات */
+.fig-canvas svg text{font-size:10.5px}
+.fig-canvas svg text[font-size="13"],.fig-canvas svg text[font-size="16"],.fig-canvas svg text[font-size="12"]{font-size:12px}
+.fig-canvas svg text[font-size="9"],.fig-canvas svg text[font-size="9.5"]{font-size:10px}
+.fig-canvas svg path,.fig-canvas svg line,.fig-canvas svg polyline,.fig-canvas svg polygon{stroke-width:1.6}
 
 /* draw-on animation */
 /* المخطط ظاهر بالكامل افتراضيًا — مفيش أي حالة يبقى فيها الخط مخفي */
