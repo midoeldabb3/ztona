@@ -314,7 +314,10 @@
     if (l.explain && l.explain.length) {
       var ex = el("div", "block explain");
       ex.innerHTML = '<div class="block-head">' + ico("book") + "<h3>الشرح بالعامية</h3></div>" +
-        l.explain.map(function (b) { return "<h4>" + b.h + "</h4><p>" + b.p + "</p>"; }).join("");
+        l.explain.map(function (b) {
+          var flag = b.flag ? '<p class="ex-flag">' + b.flag + "</p>" : "";
+          return flag + "<h4>" + b.h + "</h4><p>" + b.p + "</p>";
+        }).join("");
       sec.appendChild(ex);
     }
 
