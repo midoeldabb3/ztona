@@ -675,7 +675,7 @@
       var c = document.getElementById("answeredCount");
       if (c) c.textContent = ar(answered);
       var barEl = document.getElementById("examBar");
-      if (barEl) barEl.style.width = Math.round((answered / lesson.exam.length) * 100) + "%";
+      if (barEl) barEl.style.transform = "scaleX(" + (answered / lesson.exam.length) + ")";
       var note = document.getElementById("examNote");
       if (note) {
         var left = lesson.exam.length - answered;
