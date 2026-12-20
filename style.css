@@ -585,8 +585,15 @@ html[data-theme="dark"] .rev-line.good{color:var(--emerald-2)}
 }
 
 /* علامة أن الفقرة إضافة للفهم مش من نص الكتاب */
+.ex-note{
+  margin:18px 0 6px;padding:12px 14px 10px;border-radius:14px;
+  background:color-mix(in srgb,var(--gold-soft) 55%,transparent);
+  border-right:3px solid color-mix(in srgb,var(--gold) 55%,transparent);
+}
+.ex-note h4{margin-top:0}
 .ex-flag{
-  display:inline-block;margin:0 0 4px;padding:3px 9px;border-radius:999px;
+  display:inline-block;margin:0 0 7px;padding:3px 9px;border-radius:999px;
   font-size:11.5px;line-height:1.5;color:var(--gold);
-  background:var(--gold-soft);border:1px solid color-mix(in srgb,var(--gold) 32%,transparent);
+  background:color-mix(in srgb,var(--card) 70%,transparent);
+  border:1px solid color-mix(in srgb,var(--gold) 38%,transparent);
 }
