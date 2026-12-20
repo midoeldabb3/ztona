@@ -240,7 +240,7 @@
     },
     {
      "el": "الكوبالت Co",
-     "use": "يستخدم في دباغة الجلود، وتستخدم سبائكه مع الألومنيوم في صناعة المركبات الفضائية، ويدخل في تركيب محلول فهلنغ."
+     "use": "يستخدم في المغناطيسات والبطاريات الجافة، والكوبالت-60 المشع بأشعة جاما القوية يستخدم في حفظ المواد الغذائية والكشف عن الشقوق في اللحامات وعلاج الأورام الخبيثة."
     },
     {
      "el": "النيكل Ni",
@@ -328,7 +328,7 @@
      "title": "Fe²⁺ يتأكسد بسهولة، و Mn²⁺ يصعب",
      "caption": "لما Fe²⁺ يفقد إلكترون يوصل 3d⁵ نصف ممتلئ (حالة ثبات)، أما Mn²⁺ فهو أصلًا نصف ممتلئ فأكسدته بتقلل استقراره.",
      "point": 12,
-     "svg": "<svg viewBox=\"0 0 400 286\" class=\"diagram\" role=\"img\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0 0 L10 5 L0 10 z\" fill=\"currentColor\"/></marker><linearGradient id=\"heat\" x1=\"0\" y1=\"1\" x2=\"0\" y2=\"0\"><stop offset=\"0\" stop-color=\"#e0703a\" stop-opacity=\".5\"/><stop offset=\"1\" stop-color=\"#e0703a\" stop-opacity=\"0\"/></linearGradient></defs><text x=\"200\" y=\"20\" class=\"dg-txt\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"700\">صناديق المستوى d: سر ثبات نصف الامتلاء</text><text x=\"380\" y=\"58\" class=\"dg-txt\" font-size=\"11\" text-anchor=\"end\" direction=\"ltr\">Fe²⁺  3d⁶</text><rect x=\"120\" y=\"40\" width=\"22\" height=\"28\" rx=\"4\" class=\"dg-orb\"/><rect x=\"146\" y=\"40\" width=\"22\" height=\"28\" rx=\"4\" class=\"dg-orb\"/><rect x=\"172\" y=\"40\" width=\"22\" height=\"28\" rx=\"4\" class=\"dg-orb\"/><rect x=\"198\" y=\"40\" width=\"22\" height=\"28\" rx=\"4\" class=\"dg-orb\"/><rect x=\"224\" y=\"40\" width=\"22\" height=\"28\" rx=\"4\" class=\"dg-orb\"/><path d=\"M131 64 L131 45\" class=\"dg-e\" marker-end=\"url(#ah)\" pathLength=\"100\" /><path d=\"M157 64 L157 45\" class=\"dg-e\" marker-end=\"url(#ah)\" pathLength=\"100\" /><path d=\"M183 64 L183 45\" class=\"dg-e\" marker-end=\"url(#ah)\" pathLength=\"100\" /><path d=\"M209 64 L209 45\" class=\"dg-e\" marker-end=\"url(#ah)\" pathLength=\"100\" /><path d=\"M235 64 L235 45\" class=\"dg-e\" marker-end=\"url(#ah)\" pathLength=\"100\" /><path d=\"M125 64 L125 45\" class=\"dg-e\" marker-end=\"url(#ah)\" pathLength=\"100\" /><path d=\"M137 45 L137 64\" class=\"dg-e\" marker-end=\"url(#ah)\" pathLength=\"100\" /><text x=\"380\" y=\"112\" class=\"dg-txt\" font-size=\"11\" text-anchor=\"end\" direction=\"ltr\">Fe³⁺  3d⁵</text><rect x=\"120\" y=\"94\" width=\"22\" height=\"28\" rx=\"4\" class=\"dg-orb\"/><rect x=\"146\" y=\"94\" width=\"22\" height=\"28\" rx=\"4\" class=\"dg-orb\"/><rect x=\"172\" y=\"94\" width=\"22\" height=\"28\" rx=\"4\" class=\"dg-orb\"/><rect x=\"198\" y=\"94\" width=\"22\" height=\"28\" rx=\"4\" class=\"dg-orb\"/><rect x=\"224\" y=\"94\" width=\"22\" height=\"28\" rx=\"4\" class=\"dg-orb\"/><path d=\"M131 118 L131 99\" class=\"dg-e\" marker-end=\"url(#ah)\" pathLength=\"100\" /><path d=\"M157 118 L157 99\" class=\"dg-e\" marker-end=\"url(#ah)\" pathLength=\"100\" /><path d=\"M183 118 L183 99\" class=\"dg-e\" marker-end=\"url(#ah)\" pathLength=\"100\" /><path d=\"M209 118 L209 99\" class=\"dg-e\" marker-end=\"url(#ah)\" pathLength=\"100\" /><path d=\"M235 118 L235 99\" class=\"dg-e\" marker-end=\"url(#ah)\" pathLength=\"100\" /><path d=\"M306 110 L306 62\" class=\"dg-arrow up\" marker-end=\"url(#ah)\" pathLength=\"100\" /><text x=\"292\" y=\"90\" class=\"dg-txt-sm\" font-size=\"10\" text-anchor=\"end\">يفقد إلكترون</text><circle cx=\"72\" cy=\"86\" r=\"15\" class=\"dg-badge-ok\"/><text x=\"72\" y=\"90\" class=\"dg-ok\" font-size=\"13\" text-anchor=\"middle\">✓</text><text x=\"72\" y=\"116\" class=\"dg-txt-sm\" font-size=\"10.5\" text-anchor=\"middle\">أكثر استقرارًا</text><line x1=\"24\" y1=\"142\" x2=\"376\" y2=\"142\" class=\"dg-sep\"/><text x=\"380\" y=\"172\" class=\"dg-txt\" font-size=\"11\" text-anchor=\"end\" direction=\"ltr\">Mn²⁺  3d⁵</text><rect x=\"120\" y=\"154\" width=\"22\" height=\"28\" rx=\"4\" class=\"dg-orb\"/><rect x=\"146\" y=\"154\" width=\"22\" height=\"28\" rx=\"4\" class=\"dg-orb\"/><rect x=\"172\" y=\"154\" width=\"22\" height=\"28\" rx=\"4\" class=\"dg-orb\"/><rect x=\"198\" y=\"154\" width=\"22\" height=\"28\" rx=\"4\" class=\"dg-orb\"/><rect x=\"224\" y=\"154\" width=\"22\" height=\"28\" rx=\"4\" class=\"dg-orb\"/><path d=\"M131 178 L131 159\" class=\"dg-e\" marker-end=\"url(#ah)\" pathLength=\"100\" /><path d=\"M157 178 L157 159\" class=\"dg-e\" marker-end=\"url(#ah)\" pathLength=\"100\" /><path d=\"M183 178 L183 159\" class=\"dg-e\" marker-end=\"url(#ah)\" pathLength=\"100\" /><path d=\"M209 178 L209 159\" class=\"dg-e\" marker-end=\"url(#ah)\" pathLength=\"100\" /><path d=\"M235 178 L235 159\" class=\"dg-e\" marker-end=\"url(#ah)\" pathLength=\"100\" /><text x=\"380\" y=\"226\" class=\"dg-txt\" font-size=\"11\" text-anchor=\"end\" direction=\"ltr\">Mn³⁺  3d⁴</text><rect x=\"120\" y=\"208\" width=\"22\" height=\"28\" rx=\"4\" class=\"dg-orb\"/><rect x=\"146\" y=\"208\" width=\"22\" height=\"28\" rx=\"4\" class=\"dg-orb\"/><rect x=\"172\" y=\"208\" width=\"22\" height=\"28\" rx=\"4\" class=\"dg-orb\"/><rect x=\"198\" y=\"208\" width=\"22\" height=\"28\" rx=\"4\" class=\"dg-orb\"/><rect x=\"224\" y=\"208\" width=\"22\" height=\"28\" rx=\"4\" class=\"dg-orb\"/><path d=\"M131 232 L131 213\" class=\"dg-e\" marker-end=\"url(#ah)\" pathLength=\"100\" /><path d=\"M157 232 L157 213\" class=\"dg-e\" marker-end=\"url(#ah)\" pathLength=\"100\" /><path d=\"M183 232 L183 213\" class=\"dg-e\" marker-end=\"url(#ah)\" pathLength=\"100\" /><path d=\"M209 232 L209 213\" class=\"dg-e\" marker-end=\"url(#ah)\" pathLength=\"100\" /><path d=\"M306 174 L306 220\" class=\"dg-arrow down\" marker-end=\"url(#ah)\" pathLength=\"100\" /><text x=\"292\" y=\"200\" class=\"dg-txt-sm\" font-size=\"10\" text-anchor=\"end\">يصعب فقد إلكترون</text><circle cx=\"72\" cy=\"172\" r=\"15\" class=\"dg-badge-ok\"/><text x=\"72\" y=\"176\" class=\"dg-ok\" font-size=\"13\" text-anchor=\"middle\">✓</text><text x=\"72\" y=\"202\" class=\"dg-txt-sm\" font-size=\"10.5\" text-anchor=\"middle\">مستقر أصلًا</text><text x=\"200\" y=\"276\" class=\"dg-txt-sm\" font-size=\"9.5\" text-anchor=\"middle\">كل مربع = أوربيتال، والسهم = إلكترون</text></svg>"
+     "svg": "<svg viewBox=\"0 0 400 286\" class=\"diagram\" role=\"img\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0 0 L10 5 L0 10 z\" fill=\"currentColor\"/></marker><linearGradient id=\"heat\" x1=\"0\" y1=\"1\" x2=\"0\" y2=\"0\"><stop offset=\"0\" stop-color=\"#e0703a\" stop-opacity=\".5\"/><stop offset=\"1\" stop-color=\"#e0703a\" stop-opacity=\"0\"/></linearGradient></defs><text x=\"200\" y=\"20\" class=\"dg-txt\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"700\">صناديق المستوى d: سر ثبات نصف الامتلاء</text><text x=\"380\" y=\"58\" class=\"dg-txt\" font-size=\"11\" text-anchor=\"end\" direction=\"ltr\">Fe²⁺  3d⁶</text><rect x=\"120\" y=\"40\" width=\"22\" height=\"28\" rx=\"4\" class=\"dg-orb\"/><rect x=\"146\" y=\"40\" width=\"22\" height=\"28\" rx=\"4\" class=\"dg-orb\"/><rect x=\"172\" y=\"40\" width=\"22\" height=\"28\" rx=\"4\" class=\"dg-orb\"/><rect x=\"198\" y=\"40\" width=\"22\" height=\"28\" rx=\"4\" class=\"dg-orb\"/><rect x=\"224\" y=\"40\" width=\"22\" height=\"28\" rx=\"4\" class=\"dg-orb\"/><path d=\"M157 64 L157 45\" class=\"dg-e\" marker-end=\"url(#ah)\" pathLength=\"100\" /><path d=\"M183 64 L183 45\" class=\"dg-e\" marker-end=\"url(#ah)\" pathLength=\"100\" /><path d=\"M209 64 L209 45\" class=\"dg-e\" marker-end=\"url(#ah)\" pathLength=\"100\" /><path d=\"M235 64 L235 45\" class=\"dg-e\" marker-end=\"url(#ah)\" pathLength=\"100\" /><path d=\"M125 64 L125 45\" class=\"dg-e\" marker-end=\"url(#ah)\" pathLength=\"100\" /><path d=\"M137 45 L137 64\" class=\"dg-e\" marker-end=\"url(#ah)\" pathLength=\"100\" /><text x=\"380\" y=\"112\" class=\"dg-txt\" font-size=\"11\" text-anchor=\"end\" direction=\"ltr\">Fe³⁺  3d⁵</text><rect x=\"120\" y=\"94\" width=\"22\" height=\"28\" rx=\"4\" class=\"dg-orb\"/><rect x=\"146\" y=\"94\" width=\"22\" height=\"28\" rx=\"4\" class=\"dg-orb\"/><rect x=\"172\" y=\"94\" width=\"22\" height=\"28\" rx=\"4\" class=\"dg-orb\"/><rect x=\"198\" y=\"94\" width=\"22\" height=\"28\" rx=\"4\" class=\"dg-orb\"/><rect x=\"224\" y=\"94\" width=\"22\" height=\"28\" rx=\"4\" class=\"dg-orb\"/><path d=\"M131 118 L131 99\" class=\"dg-e\" marker-end=\"url(#ah)\" pathLength=\"100\" /><path d=\"M157 118 L157 99\" class=\"dg-e\" marker-end=\"url(#ah)\" pathLength=\"100\" /><path d=\"M183 118 L183 99\" class=\"dg-e\" marker-end=\"url(#ah)\" pathLength=\"100\" /><path d=\"M209 118 L209 99\" class=\"dg-e\" marker-end=\"url(#ah)\" pathLength=\"100\" /><path d=\"M235 118 L235 99\" class=\"dg-e\" marker-end=\"url(#ah)\" pathLength=\"100\" /><path d=\"M306 110 L306 62\" class=\"dg-arrow up\" marker-end=\"url(#ah)\" pathLength=\"100\" /><text x=\"292\" y=\"90\" class=\"dg-txt-sm\" font-size=\"10\" text-anchor=\"end\">يفقد إلكترون</text><circle cx=\"72\" cy=\"86\" r=\"15\" class=\"dg-badge-ok\"/><text x=\"72\" y=\"90\" class=\"dg-ok\" font-size=\"13\" text-anchor=\"middle\">✓</text><text x=\"72\" y=\"116\" class=\"dg-txt-sm\" font-size=\"10.5\" text-anchor=\"middle\">أكثر استقرارًا</text><line x1=\"24\" y1=\"142\" x2=\"376\" y2=\"142\" class=\"dg-sep\"/><text x=\"380\" y=\"172\" class=\"dg-txt\" font-size=\"11\" text-anchor=\"end\" direction=\"ltr\">Mn²⁺  3d⁵</text><rect x=\"120\" y=\"154\" width=\"22\" height=\"28\" rx=\"4\" class=\"dg-orb\"/><rect x=\"146\" y=\"154\" width=\"22\" height=\"28\" rx=\"4\" class=\"dg-orb\"/><rect x=\"172\" y=\"154\" width=\"22\" height=\"28\" rx=\"4\" class=\"dg-orb\"/><rect x=\"198\" y=\"154\" width=\"22\" height=\"28\" rx=\"4\" class=\"dg-orb\"/><rect x=\"224\" y=\"154\" width=\"22\" height=\"28\" rx=\"4\" class=\"dg-orb\"/><path d=\"M131 178 L131 159\" class=\"dg-e\" marker-end=\"url(#ah)\" pathLength=\"100\" /><path d=\"M157 178 L157 159\" class=\"dg-e\" marker-end=\"url(#ah)\" pathLength=\"100\" /><path d=\"M183 178 L183 159\" class=\"dg-e\" marker-end=\"url(#ah)\" pathLength=\"100\" /><path d=\"M209 178 L209 159\" class=\"dg-e\" marker-end=\"url(#ah)\" pathLength=\"100\" /><path d=\"M235 178 L235 159\" class=\"dg-e\" marker-end=\"url(#ah)\" pathLength=\"100\" /><text x=\"380\" y=\"226\" class=\"dg-txt\" font-size=\"11\" text-anchor=\"end\" direction=\"ltr\">Mn³⁺  3d⁴</text><rect x=\"120\" y=\"208\" width=\"22\" height=\"28\" rx=\"4\" class=\"dg-orb\"/><rect x=\"146\" y=\"208\" width=\"22\" height=\"28\" rx=\"4\" class=\"dg-orb\"/><rect x=\"172\" y=\"208\" width=\"22\" height=\"28\" rx=\"4\" class=\"dg-orb\"/><rect x=\"198\" y=\"208\" width=\"22\" height=\"28\" rx=\"4\" class=\"dg-orb\"/><rect x=\"224\" y=\"208\" width=\"22\" height=\"28\" rx=\"4\" class=\"dg-orb\"/><path d=\"M131 232 L131 213\" class=\"dg-e\" marker-end=\"url(#ah)\" pathLength=\"100\" /><path d=\"M157 232 L157 213\" class=\"dg-e\" marker-end=\"url(#ah)\" pathLength=\"100\" /><path d=\"M183 232 L183 213\" class=\"dg-e\" marker-end=\"url(#ah)\" pathLength=\"100\" /><path d=\"M209 232 L209 213\" class=\"dg-e\" marker-end=\"url(#ah)\" pathLength=\"100\" /><path d=\"M306 174 L306 220\" class=\"dg-arrow down\" marker-end=\"url(#ah)\" pathLength=\"100\" /><text x=\"292\" y=\"200\" class=\"dg-txt-sm\" font-size=\"10\" text-anchor=\"end\">يصعب فقد إلكترون</text><circle cx=\"72\" cy=\"172\" r=\"15\" class=\"dg-badge-ok\"/><text x=\"72\" y=\"176\" class=\"dg-ok\" font-size=\"13\" text-anchor=\"middle\">✓</text><text x=\"72\" y=\"202\" class=\"dg-txt-sm\" font-size=\"10.5\" text-anchor=\"middle\">مستقر أصلًا</text><text x=\"200\" y=\"276\" class=\"dg-txt-sm\" font-size=\"9.5\" text-anchor=\"middle\">كل مربع = أوربيتال، والسهم = إلكترون</text></svg>"
     }
    ],
    "exam": [
@@ -588,20 +588,20 @@
      ]
     },
     {
-     "q": "الكوبالت يدخل في تركيب:",
+     "q": "محلول فهلنغ يُستخدم في الكشف عن:",
      "o": [
-      "محلول فهلنغ المستخدم في المعامل",
-      "سائل التبريد في محركات السيارات",
-      "الزجاج المقاوم للحرارة والصدمات",
-      "أقطاب البطاريات الجافة الصغيرة"
+      "الكلور",
+      "النشادر",
+      "ثاني أكسيد الكبريت",
+      "الجلوكوز"
      ],
-     "a": 0,
-     "why": "جدول ص٢٠ في الكتاب: الكوبالت «يدخل في تركيب محلول فهلنغ».",
+     "a": 3,
+     "why": "محلول فهلنغ من مركبات النحاس، ويتحول من الأزرق إلى البرتقالي عند الكشف عن الجلوكوز.",
      "owhy": [
-      "",
-      "سائل التبريد مش من استخدامات الكوبالت.",
-      "الزجاج المقاوم مش استخدام الكوبالت في الكتاب.",
-      "أقطاب البطاريات مش استخدام الكوبالت في الكتاب."
+      "الكلور كاشفه مختلف.",
+      "النشادر يُكشف عنه بطريقة أخرى.",
+      "SO2 له كواشف خاصة.",
+      ""
      ]
     },
     {
@@ -622,20 +622,20 @@
      ]
     },
     {
-     "q": "يُستخدم أحد مركبات التيتانيوم كمانعة مؤكسدة و:",
+     "q": "ثاني أكسيد التيتانيوم يدخل في تركيب:",
      "o": [
-      "ملمّعة للأسطح المعدنية",
-      "مادة حافظة للأغذية",
-      "عامل حفاز في هدرجة الزيوت",
-      "مادة ملوّنة لصناعة الزجاج"
+      "خطوط السكك الحديدية وعوارضها",
+      "محلول فهلنغ المستخدم في الكشف",
+      "البطاريات الجافة في الأجهزة",
+      "مستحضرات الحماية من أشعة الشمس"
      ],
-     "a": 0,
-     "why": "جدول ص٢٠ في الكتاب: التيتانيوم «يستخدم أحد مركباته كمانعة مؤكسدة وملمّعة».",
+     "a": 3,
+     "why": "دقائق TiO2 النانوية تمنع وصول الأشعة فوق البنفسجية للجلد.",
      "owhy": [
-      "",
-      "الحفظ مرتبط بالنظير المشع ٦٠.",
-      "الهدرجة استخدام الكروم.",
-      "التلوين مش مذكور للتيتانيوم."
+      "السكك الحديدية فيها سبائك حديد ومنجنيز.",
+      "فهلنغ من مركبات النحاس.",
+      "البطاريات فيها كوبالت ونيكل.",
+      ""
      ]
     },
     {
@@ -934,7 +934,7 @@
      "title": "اتجاه نصف القطر واتجاه الكثافة",
      "caption": "نصف القطر يكاد يثبت لأن عاملين متعاكسين بيتوازنوا، أما الكثافة فبتزيد لأن الكتلة تزيد والحجم ثابت تقريبًا.",
      "point": 2,
-     "svg": "<svg viewBox=\"0 0 400 210\" class=\"diagram\" role=\"img\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0 0 L10 5 L0 10 z\" fill=\"currentColor\"/></marker><linearGradient id=\"heat\" x1=\"0\" y1=\"1\" x2=\"0\" y2=\"0\"><stop offset=\"0\" stop-color=\"#e0703a\" stop-opacity=\".5\"/><stop offset=\"1\" stop-color=\"#e0703a\" stop-opacity=\"0\"/></linearGradient></defs><text x=\"200\" y=\"20\" class=\"dg-txt\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"700\">خاصيتان بيتحركوا في اتجاهين مختلفين</text><text x=\"300\" y=\"44\" class=\"dg-txt-sm\" font-size=\"11\" text-anchor=\"middle\">نصف القطر: شبه ثابت</text><polyline points=\"300,79.2 289,79.2 278,85.6 267,82.4 256,88.8 245,92.0 234,85.6 223,82.4 212,76.0 201,69.6\" class=\"dg-spark\" pathLength=\"100\"/><text x=\"300\" y=\"118\" class=\"dg-txt-sm\" font-size=\"10.5\" text-anchor=\"middle\">ثبات نصف القطر = سبب استخدامها في السبائك</text><text x=\"120\" y=\"44\" class=\"dg-txt-sm\" font-size=\"11\" text-anchor=\"middle\">الكثافة: بتزيد</text><polyline points=\"150,64.8 138,82.8 126,102.0 114,115.2 102,117.6 90,123.6 78,135.6 66,135.6 54,135.6 42,114.0\" class=\"dg-spark gold\" pathLength=\"100\"/><text x=\"120\" y=\"196\" class=\"dg-txt-sm\" font-size=\"10.5\" text-anchor=\"middle\">الكتلة بتزيد والحجم ثابت تقريبًا</text><line x1=\"20\" y1=\"150\" x2=\"380\" y2=\"150\" class=\"dg-sep\"/><text x=\"200\" y=\"178\" class=\"dg-txt-sm\" font-size=\"10\" text-anchor=\"middle\">من السكانديوم (يمين) للخارصين (شمال)</text></svg>"
+     "svg": "<svg viewBox=\"0 0 400 210\" class=\"diagram\" role=\"img\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0 0 L10 5 L0 10 z\" fill=\"currentColor\"/></marker><linearGradient id=\"heat\" x1=\"0\" y1=\"1\" x2=\"0\" y2=\"0\"><stop offset=\"0\" stop-color=\"#e0703a\" stop-opacity=\".5\"/><stop offset=\"1\" stop-color=\"#e0703a\" stop-opacity=\"0\"/></linearGradient></defs><text x=\"200\" y=\"20\" class=\"dg-txt\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"700\">خاصيتان بيتحركوا في اتجاهين مختلفين</text><text x=\"300\" y=\"44\" class=\"dg-txt-sm\" font-size=\"11\" text-anchor=\"middle\">نصف القطر: شبه ثابت</text><polyline points=\"300,79.2 289,79.2 278,85.6 267,82.4 256,88.8 245,92.0 234,85.6 223,82.4 212,76.0 201,69.6\" class=\"dg-spark\" pathLength=\"100\"/><text x=\"300\" y=\"118\" class=\"dg-txt-sm\" font-size=\"10.5\" text-anchor=\"middle\">ثبات نصف القطر = سبب استخدامها في السبائك</text><text x=\"120\" y=\"44\" class=\"dg-txt-sm\" font-size=\"11\" text-anchor=\"middle\">الكثافة: بتزيد</text><polyline points=\"150,64.8 138,82.8 126,102.0 114,115.2 102,117.6 90,123.6 78,135.6 66,135.6 54,135.6 42,114.0\" class=\"dg-spark gold\" pathLength=\"100\"/><text x=\"120\" y=\"196\" class=\"dg-txt-sm\" font-size=\"10.5\" text-anchor=\"middle\">الكتلة بتزيد والحجم ثابت تقريبًا</text><line x1=\"20\" y1=\"150\" x2=\"380\" y2=\"150\" class=\"dg-sep\"/><text x=\"200\" y=\"178\" class=\"dg-txt-sm\" font-size=\"10\" text-anchor=\"middle\">من السكانديوم (شمال) للخارصين (يمين)</text></svg>"
     },
     {
      "id": "l2f2",
