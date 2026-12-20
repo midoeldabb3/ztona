@@ -278,8 +278,11 @@ html[data-theme="dark"] .use .el{color:var(--emerald-2)}
 .use .txt{font-size:13.4px;line-height:1.75;color:color-mix(in srgb,var(--ink) 85%,var(--muted))}
 
 /* ores table */
-.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius-sm)}
-table{border-collapse:collapse;width:100%;font-size:13.4px;min-width:520px}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius-sm);position:relative;-webkit-overflow-scrolling:touch}
+.table-wrap.is-scrollable{box-shadow:inset -18px 0 14px -14px rgba(18,36,30,.35),inset 18px 0 14px -14px rgba(18,36,30,.35)}
+.table-hint{display:none;font-size:11.5px;color:var(--muted);margin:6px 2px 0}
+.table-wrap.is-scrollable + .table-hint{display:block}
+table{border-collapse:collapse;width:100%;font-size:13.4px}
 th,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line)}
 th{background:color-mix(in srgb,var(--emerald) 14%,var(--card));font-weight:700;font-size:12.5px;color:var(--ink);border-bottom:1px solid color-mix(in srgb,var(--emerald) 30%,var(--line))}
 html[data-theme="dark"] th{background:color-mix(in srgb,var(--emerald) 22%,var(--card));color:#f3efe2}
@@ -461,7 +464,9 @@ html.anim-on .eq .formula.will-anim.in .tok{opacity:1;transform:none}
   .fig-title{font-size:12.2px}
   .fig-cap{font-size:11.8px}
   th,td{padding:8px 8px;font-size:12.3px}
-  table{min-width:460px}
+  table{font-size:12.2px;table-layout:fixed}
+  th,td{padding:8px 7px;white-space:normal;word-break:break-word;overflow-wrap:anywhere;line-height:1.55}
+  th{font-size:11.6px}
   .use{flex-direction:column;gap:4px}
   .use .el{min-width:0}
   .q > button{font-size:13.2px;padding:10px 11px}

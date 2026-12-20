@@ -481,6 +481,7 @@
     if (!("IntersectionObserver" in window)) {
       items.forEach(function (n) { n.classList.add("in"); });
       wireFigures();
+      wireTables();
       return;
     }
     var io = new IntersectionObserver(function (entries) {
@@ -498,6 +499,22 @@
       });
     }, 1400);
     wireFigures();
+    wireTables();
+  }
+
+  // أي جدول لسه أوسع من الكارت: ظل + إشارة "اسحب" عشان مفيش نص يتقص من غير ما يعرف
+  function wireTables() {
+    app.querySelectorAll(".table-wrap").forEach(function (w) {
+      w.classList.remove("is-scrollable");
+      var hint = w.nextElementSibling;
+      if (!(hint && hint.classList && hint.classList.contains("table-hint"))) {
+        hint = document.createElement("p");
+        hint.className = "table-hint";
+        hint.textContent = "الجدول أوسع من الشاشة — اسحب لليسار تشوف باقي الأعمدة.";
+        w.parentNode.insertBefore(hint, w.nextSibling);
+      }
+      if (w.scrollWidth - w.clientWidth > 2) w.classList.add("is-scrollable");
+    });
   }
 
   function wireQuizzes() {
