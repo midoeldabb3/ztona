@@ -441,21 +441,27 @@
   /* المخططات: بنأجل رسم الخطوط للمخططات اللي تحت الشاشة بس، ولو أي مخطط ماوصلش
      ليه observer بنشيل التأجيل فيظهر كامل */
   function wireFigures() {
-    var figs = app.querySelectorAll(".fig");
-    if (!figs.length || !("IntersectionObserver" in window)) return;
+    var targets = Array.prototype.slice.call(app.querySelectorAll(".fig"))
+      .map(function (n) { return { el: n, cls: "anim" }; })
+      .concat(Array.prototype.slice.call(app.querySelectorAll(".eq .formula"))
+        .map(function (n) { return { el: n, cls: "will-anim" }; }));
+    if (!targets.length || !("IntersectionObserver" in window)) return;
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
       });
     }, { rootMargin: "0px 0px -20px 0px", threshold: 0 });
-    figs.forEach(function (f) {
-      if (f.getBoundingClientRect().top > window.innerHeight * 0.95) {
-        f.classList.add("anim");
-        io.observe(f);
+    targets.forEach(function (t) {
+      if (t.el.getBoundingClientRect().top > window.innerHeight * 0.95) {
+        t.el.classList.add(t.cls);
+        io.observe(t.el);
       }
     });
+    /* شبكة أمان: أي عنصر اتأجل ومجاش عليه observer يرجع ظاهر فورًا */
     setTimeout(function () {
-      figs.forEach(function (f) { if (!f.classList.contains("in")) f.classList.remove("anim"); });
+      targets.forEach(function (t) {
+        if (!t.el.classList.contains("in")) t.el.classList.remove(t.cls);
+      });
     }, 2000);
   }
 
