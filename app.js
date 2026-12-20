@@ -26,6 +26,23 @@
     return String(n).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; });
   }
 
+
+  function countUp(scope) {
+    var nodes = scope.querySelectorAll("[data-count]");
+    nodes.forEach(function (n) {
+      var target = parseInt(n.getAttribute("data-count"), 10) || 0;
+      var start = null;
+      function step(ts) {
+        if (!start) start = ts;
+        var p = Math.min(1, (ts - start) / 700);
+        var val = Math.round(target * (1 - Math.pow(1 - p, 3)));
+        n.textContent = ar(val);
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+
   function mini(name) {
     var paths = {
       layers: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
@@ -117,8 +134,8 @@
       '<h1>الزتونة اللي <em>تفضل في دماغك</em></h1>' +
       '<p class="lead">كل باب في صفحة: خلاصة مركزة تُحفظ، وشرح مبسط بالعامية، وأهم النقاط، والأخطاء الشائعة، وأسئلة سريعة بإجاباتها.</p>' +
       '<div class="hero-meta">' +
-        '<span class="chip">' + mini("layers") + "<strong>" + ar(idx.units.length) + "</strong> أبواب</span>" +
-        '<span class="chip">' + mini("check") + "<strong>" + ar(totalLessons) + "</strong> دروس جاهزة</span>" +
+        '<span class="chip">' + mini("layers") + "<strong data-count=\"" + idx.units.length + "\">٠</strong> أبواب</span>" +
+        '<span class="chip">' + mini("check") + "<strong data-count=\"" + totalLessons + "\">٠</strong> دروس جاهزة</span>" +
         '<span class="chip">' + mini("phone") + "يشتغل على الموبايل</span>" +
       "</div>";
     app.appendChild(hero);
@@ -161,6 +178,7 @@
 
     revealAll();
     updateProgress(null);
+    countUp(hero);
     document.title = "زتونة الكيمياء — تالتة ثانوي";
   }
 
@@ -212,7 +230,7 @@
     tail.innerHTML = '<h2 style="font-size:18px">خلاص الباب</h2><span>راجع على الزتونة قبل ما تقفل</span>';
     app.appendChild(tail);
     var tip = el("div", "block reveal");
-    tip.innerHTML = '<p style="margin:0;font-size:14px;color:var(--muted);line-height:1.9">لو حسّيت إن حاجة ناقصة أو مش مطابقة لكتابك، قول لمحمد يضيفها. الزتونة دي معمولة من كتاب الوزارة، وأي تعديل بيتم في دقايق.</p>';
+    tip.innerHTML = '<p style="margin:0;font-size:14px;color:var(--muted);line-height:1.9">الزتونة دي معمولة من كتاب الوزارة، وبتتحدّث باب باب. لو حاجة مش مطابقة لكتابك، راجع صفحة الدرس تاني قبل ما تحفظها.</p>';
     app.appendChild(tip);
 
     revealAll();
@@ -232,7 +250,7 @@
 
   function buildLesson(unit, l, i) {
     var key = unit.id + ":" + l.id;
-    var sec = el("section", "lesson reveal");
+    var sec = el("section", "lesson");
     sec.id = "lesson-" + l.id;
     sec.dataset.lesson = l.id;
 
@@ -247,11 +265,35 @@
     sec.appendChild(head);
 
     /* الزتونة */
+    var figs = l.figures || [];
+    var figByPoint = {};
+    figs.forEach(function (f, fi) { figByPoint[f.point] = { n: fi + 1, id: f.id }; });
+
     var z = el("div", "block ztona");
     z.innerHTML =
       '<div class="block-head">' + ico("spark") + "<h3>الزتونة</h3><p class=\"hint\">" + ar(l.ztona.length) + " نقطة تُحفظ</p></div>" +
-      '<ol class="zlist">' + l.ztona.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ol>";
+      '<ol class="zlist">' + l.ztona.map(function (t, ti) {
+        var fg = figByPoint[ti + 1];
+        var badge = fg ? ' <a class="zfig" href="#fig-' + fg.id + '">مخطط ' + ar(fg.n) + "</a>" : "";
+        return "<li>" + t + badge + "</li>";
+      }).join("") + "</ol>";
     sec.appendChild(z);
+
+    /* المخططات */
+    if (figs.length) {
+      var fb = el("div", "block figs");
+      fb.innerHTML =
+        '<div class="block-head">' + ico("layers") + "<h3>المخططات</h3><p class=\"hint\">" + ar(figs.length) + " مخطط مربوط بالزتونة</p></div>" +
+        '<div class="fig-grid">' + figs.map(function (f, fi) {
+          return '<figure class="fig" id="fig-' + f.id + '">' +
+            '<figcaption class="fig-head"><span class="fig-num">مخطط ' + ar(fi + 1) + '</span>' +
+            '<span class="fig-title">' + f.title + '</span>' +
+            '<span class="fig-ref">للنقطة ' + ar(f.point) + '</span></figcaption>' +
+            '<div class="fig-canvas">' + f.svg + '</div>' +
+            '<p class="fig-cap">' + f.caption + '</p></figure>';
+        }).join("") + "</div>";
+      sec.appendChild(fb);
+    }
 
     /* الشرح */
     if (l.explain && l.explain.length) {
@@ -266,7 +308,10 @@
       var eq = el("div", "block eq-block");
       eq.innerHTML = '<div class="block-head">' + ico("flask") + "<h3>المعادلات</h3><p class=\"hint\">" + ar(l.equations.length) + " معادلة</p></div>" +
         '<div class="eq-grid">' + l.equations.map(function (e) {
-          return '<div class="eq"><div class="lbl">' + e.label + '</div><div class="formula">' + e.eq + "</div>" +
+          var toks = e.eq.split(" ").map(function (tk, ti) {
+            return '<span class="tok" style="--t:' + (ti * 55) + 'ms">' + tk + "</span>";
+          }).join(" ");
+          return '<div class="eq"><div class="lbl">' + e.label + '</div><div class="formula">' + toks + "</div>" +
             (e.note ? '<div class="note">' + e.note + "</div>" : "") + "</div>";
         }).join("") + "</div>";
       sec.appendChild(eq);
@@ -332,10 +377,23 @@
     btn.setAttribute("aria-pressed", state.done[key] ? "true" : "false");
     btn.innerHTML = '<span class="tick">' + (state.done[key] ? "✓" : "○") + "</span>" + (state.done[key] ? "خلصت الدرس" : "علّم إنك خلصت");
     foot.appendChild(btn);
+    var examLink = el("a", "done-btn exam-btn");
+    examLink.href = "#/unit/" + unit.id + "/" + l.id + "/exam";
+    var exRec = loadExams()[unit.id + ":" + l.id];
+    examLink.innerHTML = exRec && exRec.submitted
+      ? '<span class="tick">🎯</span> امتحانك: ' + ar(exRec.score) + " من " + ar(exRec.total)
+      : '<span class="tick">✎</span> امتحن نفسك';
+    foot.appendChild(examLink);
+
     var cnt = el("span", "count");
     cnt.textContent = ar(i + 1) + " من " + ar(unit.lessons.length);
     foot.appendChild(cnt);
     sec.appendChild(foot);
+
+    sec.querySelectorAll(".block, .fig").forEach(function (n, ni) {
+      n.classList.add("reveal");
+      n.style.transitionDelay = (ni % 5) * 45 + "ms";
+    });
 
     return sec;
   }
@@ -416,15 +474,293 @@
     var lid = parts[3];
     if (!lid) return;
     var target = document.getElementById("lesson-" + lid);
-    if (target) setTimeout(function () { target.scrollIntoView({ behavior: "smooth", block: "start" }); }, 120);
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (target) setTimeout(function () { target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); }, 140);
+  }
+
+
+  function renderExamRoute(unitId, lessonId) {
+    if (state.unit && String(state.unit.id) === String(unitId)) { renderExam(state.unit, lessonId); return; }
+    var meta = (state.index.units || []).filter(function (u) { return String(u.id) === String(unitId); })[0];
+    if (!meta) { renderHome(); return; }
+    app.innerHTML = '<div class="loading"><div class="spinner"></div>جاري التحميل…</div>';
+    fetch(meta.file, { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (unit) {
+      state.unit = unit;
+      renderExam(unit, lessonId);
+    });
   }
 
   /* ---------- router ---------- */
   function route() {
+    stopTick();
     var h = location.hash.replace(/^#\/?/, "");
     var parts = h.split("/").filter(Boolean);
-    if (parts[0] === "unit" && parts[1]) renderUnit(parts[1]);
+    if (parts[0] === "unit" && parts[1] && parts[2] && parts[3] === "exam") renderExamRoute(parts[1], parts[2]);
+    else if (parts[0] === "unit" && parts[1]) renderUnit(parts[1]);
     else renderHome();
+  }
+
+  /* ================= الامتحان ================= */
+  var LS_EXAM = "ztona.exam.v1";
+  var examTick = null;
+
+  function loadExams() {
+    try { return JSON.parse(localStorage.getItem(LS_EXAM) || "{}") || {}; } catch (e) { return {}; }
+  }
+  function saveExams(o) {
+    try { localStorage.setItem(LS_EXAM, JSON.stringify(o)); } catch (e) {}
+  }
+  function mmss(ms) {
+    if (ms < 0) ms = 0;
+    var s = Math.round(ms / 1000);
+    var m = Math.floor(s / 60);
+    var r = s % 60;
+    return ar(m) + ":" + (r < 10 ? "٠" : "") + ar(r);
+  }
+  function stopTick() { if (examTick) { clearInterval(examTick); examTick = null; } }
+
+  function examKey(unit, lessonId) { return unit.id + ":" + lessonId; }
+
+  function gradeExam(rec, lesson, now) {
+    var correct = 0;
+    lesson.exam.forEach(function (item, i) {
+      if (rec.answers[i] === item.a) correct++;
+    });
+    rec.score = correct;
+    rec.total = lesson.exam.length;
+    rec.submitted = true;
+    rec.finishedAt = now;
+    rec.timeUsed = Math.min(now, rec.endsAt) - rec.startedAt;
+    return rec;
+  }
+
+  function renderExam(unit, lessonId) {
+    stopTick();
+    var lesson = (unit.lessons || []).filter(function (l) { return l.id === lessonId; })[0];
+    if (!lesson || !lesson.exam) { location.hash = "#/unit/" + unit.id; return; }
+
+    var key = examKey(unit, lessonId);
+    var all = loadExams();
+    var rec = all[key];
+    var now = Date.now();
+
+    if (rec && !rec.submitted && now >= rec.endsAt) {
+      rec = gradeExam(rec, lesson, rec.endsAt);
+      all[key] = rec; saveExams(all);
+    }
+
+    app.innerHTML = "";
+    document.title = "امتحان · " + lesson.title;
+
+    var top = el("div", "exam-top");
+    top.innerHTML =
+      '<a class="back-link" href="#/unit/' + unit.id + '">→ ارجع للباب</a>' +
+      '<div class="exam-title">' +
+        '<span class="exam-kicker">نموذج امتحان · ' + lesson.num + "</span>" +
+        "<h1>" + lesson.title + "</h1>" +
+        "<p>" + ar(lesson.exam.length) + " سؤال اختياري · " + ar(20) + " دقيقة</p>" +
+      "</div>";
+    app.appendChild(top);
+
+    if (!rec) return examIntro(unit, lesson, key);
+    if (rec.submitted) return examResult(unit, lesson, rec, key);
+    return examRun(unit, lesson, rec, key);
+  }
+
+  function examIntro(unit, lesson, key) {
+    var card = el("div", "block exam-intro reveal");
+    card.innerHTML =
+      '<div class="block-head">' + ico("quiz") + "<h3>قبل ما تبدأ</h3></div>" +
+      '<ul class="klist">' +
+        "<li>" + ar(lesson.exam.length) + " سؤال اختياري، كل سؤال ٤ اختيارات وإجابة واحدة صح.</li>" +
+        "<li>المؤقت " + ar(20) + " دقيقة، والامتحان بيتسلم لوحده لما الوقت يخلص.</li>" +
+        "<li>تقدر تتنقل بين الأسئلة وتغيّر إجابتك لحد آخر لحظة.</li>" +
+        "<li>إجاباتك بتتحفظ، فلو قفلت الصفحة وترجع تكمل من نفس المكان.</li>" +
+      "</ul>" +
+      '<div class="exam-actions"><button type="button" class="btn-primary" id="startExam">ابدأ الامتحان</button></div>';
+    app.appendChild(card);
+    revealAll();
+    document.getElementById("startExam").addEventListener("click", function () {
+      var all = loadExams();
+      var now = Date.now();
+      all[key] = { startedAt: now, endsAt: now + 20 * 60 * 1000, answers: {}, submitted: false };
+      saveExams(all);
+      renderExam(state.unit, lesson.id);
+    });
+  }
+
+  function examRun(unit, lesson, rec, key) {
+    var bar = el("div", "timerbar");
+    bar.innerHTML =
+      '<div class="tb-clock"><span class="tb-lbl">الوقت المتبقي</span><strong id="examClock">' + mmss(rec.endsAt - Date.now()) + "</strong></div>" +
+      '<div class="tb-progress"><div class="tb-bar" id="examBar"></div></div>' +
+      '<div class="tb-count"><span id="answeredCount">٠</span> / ' + ar(lesson.exam.length) + "</div>";
+    app.appendChild(bar);
+
+    var nav = el("div", "qnav");
+    nav.innerHTML = lesson.exam.map(function (_, i) {
+      return '<button type="button" class="qdot" data-goto="' + i + '">' + ar(i + 1) + "</button>";
+    }).join("");
+    app.appendChild(nav);
+
+    var list = el("div", "exam-list");
+    lesson.exam.forEach(function (item, i) {
+      var card = el("article", "qx");
+      card.id = "qx-" + i;
+      card.innerHTML =
+        '<div class="qx-h"><span class="qx-n">' + ar(i + 1) + "</span><p>" + item.q + "</p></div>" +
+        '<div class="opts">' + item.o.map(function (op, oi) {
+          return '<button type="button" class="opt" data-q="' + i + '" data-o="' + oi + '">' +
+            '<span class="opt-k">' + ["أ", "ب", "ج", "د"][oi] + "</span><span>" + op + "</span></button>";
+        }).join("") + "</div>";
+      list.appendChild(card);
+    });
+    app.appendChild(list);
+
+    var foot = el("div", "exam-foot");
+    foot.innerHTML =
+      '<button type="button" class="btn-primary" id="submitExam">سلّم الامتحان</button>' +
+      '<span class="exam-note" id="examNote">لسه فيه أسئلة مش متجاوبة</span>';
+    app.appendChild(foot);
+
+    function paint() {
+      var answered = 0;
+      lesson.exam.forEach(function (item, i) {
+        var pick = rec.answers[i];
+        var card = document.getElementById("qx-" + i);
+        if (card) {
+          card.querySelectorAll(".opt").forEach(function (b) {
+            b.classList.toggle("sel", String(rec.answers[i]) === b.dataset.o);
+          });
+          card.classList.toggle("answered", pick !== undefined);
+        }
+        var dot = app.querySelector('.qdot[data-goto="' + i + '"]');
+        if (dot) dot.classList.toggle("done", pick !== undefined);
+        if (pick !== undefined) answered++;
+      });
+      var c = document.getElementById("answeredCount");
+      if (c) c.textContent = ar(answered);
+      var barEl = document.getElementById("examBar");
+      if (barEl) barEl.style.width = Math.round((answered / lesson.exam.length) * 100) + "%";
+      var note = document.getElementById("examNote");
+      if (note) {
+        var left = lesson.exam.length - answered;
+        note.textContent = left === 0 ? "جاوبت كل الأسئلة ✓" : "باقي " + ar(left) + " سؤال";
+        note.classList.toggle("ok", left === 0);
+      }
+    }
+
+    app.querySelectorAll(".opt").forEach(function (b) {
+      b.addEventListener("click", function () {
+        rec.answers[b.dataset.q] = parseInt(b.dataset.o, 10);
+        var all = loadExams();
+        all[key] = rec; saveExams(all);
+        paint();
+      });
+    });
+
+    app.querySelectorAll(".qdot").forEach(function (d) {
+      d.addEventListener("click", function () {
+        var t = document.getElementById("qx-" + d.dataset.goto);
+        if (t) t.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    });
+
+    function tick() {
+      var left = rec.endsAt - Date.now();
+      var clock = document.getElementById("examClock");
+      if (clock) {
+        clock.textContent = mmss(left);
+        clock.parentElement.classList.toggle("warn", left <= 5 * 60 * 1000 && left > 60 * 1000);
+        clock.parentElement.classList.toggle("danger", left <= 60 * 1000);
+      }
+      if (left <= 0) {
+        stopTick();
+        var all = loadExams();
+        all[key] = gradeExam(rec, lesson, rec.endsAt);
+        saveExams(all);
+        renderExam(state.unit, lesson.id);
+      }
+    }
+    stopTick();
+    examTick = setInterval(tick, 1000);
+    tick();
+    paint();
+
+    document.getElementById("submitExam").addEventListener("click", function () {
+      var unanswered = lesson.exam.filter(function (_, i) { return rec.answers[i] === undefined; }).length;
+      if (unanswered > 0 && !window.confirm("لسه فيه " + unanswered + " سؤال مش متجاوب. تسلّم برضه؟")) return;
+      stopTick();
+      var all = loadExams();
+      all[key] = gradeExam(rec, lesson, Date.now());
+      saveExams(all);
+      renderExam(state.unit, lesson.id);
+    });
+  }
+
+  function examResult(unit, lesson, rec, key) {
+    var pct = Math.round((rec.score / rec.total) * 100);
+    var wrong = [];
+    lesson.exam.forEach(function (item, i) {
+      if (rec.answers[i] !== item.a) wrong.push(i);
+    });
+    var grade = pct >= 85 ? "ممتاز" : pct >= 70 ? "جيد جدًا" : pct >= 50 ? "محتاج مراجعة" : "راجع الدرس تاني";
+    var gradeCls = pct >= 70 ? "good" : pct >= 50 ? "mid" : "low";
+
+    var res = el("div", "result reveal");
+    res.innerHTML =
+      '<div class="res-ring ' + gradeCls + '">' +
+        '<strong>' + ar(rec.score) + "</strong><span>من " + ar(rec.total) + "</span>" +
+      "</div>" +
+      '<div class="res-body">' +
+        '<p class="res-grade ' + gradeCls + '">' + grade + "</p>" +
+        '<div class="res-chips">' +
+          '<span class="chip">النسبة <strong>' + ar(pct) + "٪</strong></span>" +
+          '<span class="chip">الوقت <strong>' + mmss(rec.timeUsed) + "</strong></span>" +
+          '<span class="chip">غلط <strong>' + ar(wrong.length) + "</strong></span>" +
+        "</div>" +
+        '<div class="exam-actions">' +
+          (wrong.length ? '<a class="btn-primary" href="#review">شوف غلطاتك</a>' : "") +
+          '<button type="button" class="btn-ghost" id="retryExam">أعد الامتحان</button>' +
+          '<a class="btn-ghost" href="#/unit/' + unit.id + '">ارجع للدرس</a>' +
+        "</div>" +
+      "</div>";
+    app.appendChild(res);
+
+    if (wrong.length) {
+      var rv = el("section", "review");
+      rv.id = "review";
+      rv.innerHTML = '<h2 class="rev-title">غلطاتك بالتفصيل <span>(' + ar(wrong.length) + ")</span></h2>" +
+        wrong.map(function (i) {
+          var item = lesson.exam[i];
+          var picked = rec.answers[i];
+          var pickTxt = picked === undefined ? "مش جاوبت" : item.o[picked];
+          var owhy = item.owhy && picked !== undefined ? item.owhy[picked] : "";
+          return '<article class="rev">' +
+            '<div class="rev-q"><span class="qx-n">' + ar(i + 1) + "</span><p>" + item.q + "</p></div>" +
+            '<div class="rev-line bad"><span class="mark x">✕</span><span><b>إجابتك:</b> ' + pickTxt + "</span></div>" +
+            (owhy ? '<p class="rev-why-opt">' + owhy + "</p>" : "") +
+            '<div class="rev-line good"><span class="mark v">✓</span><span><b>الصح:</b> ' + item.o[item.a] + "</span></div>" +
+            '<p class="rev-why">' + item.why + "</p>" +
+            '<a class="rev-link" href="#/unit/' + unit.id + '#' + lesson.id + '">راجع الدرس</a>' +
+            "</article>";
+        }).join("");
+      app.appendChild(rv);
+    } else {
+      var ok = el("div", "block reveal");
+      ok.innerHTML = '<div class="block-head">' + ico("check") + "<h3>كل الإجابات صح</h3></div>" +
+        '<p style="margin:0;color:var(--muted);font-size:14px">مفيش غلطات. جرّب تعيد الامتحان بسرعة أكبر، أو ارجع للباب اللي بعده.</p>';
+      app.appendChild(ok);
+    }
+
+    revealAll();
+    var retry = document.getElementById("retryExam");
+    if (retry) retry.addEventListener("click", function () {
+      var all = loadExams();
+      delete all[key];
+      saveExams(all);
+      renderExam(state.unit, lesson.id);
+    });
   }
 
   function boot() {
