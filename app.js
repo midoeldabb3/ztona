@@ -365,7 +365,7 @@
       entries.forEach(function (en) {
         if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
       });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
+    }, { rootMargin: "0px 0px -40px 0px", threshold: 0 });
     items.forEach(function (n) { io.observe(n); });
   }
 
