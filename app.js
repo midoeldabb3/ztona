@@ -353,7 +353,7 @@
       or.innerHTML = '<div class="block-head">' + ico("layers") + "<h3>خامات الحديد</h3></div>" +
         '<div class="table-wrap"><table><thead><tr><th>الخام</th><th>الصيغة</th><th>نسبة الحديد</th><th>أماكن وجوده في مصر</th></tr></thead><tbody>' +
         l.ores.map(function (o) {
-          return "<tr><td>" + o.name + '</td><td class="ltr">' + o.formula + '</td><td class="ltr">' + o.pct + "</td><td>" + o.place + "</td></tr>";
+          return '<tr><td data-label="الخام">' + o.name + '</td><td class="ltr formula-cell" data-label="الصيغة">' + o.formula + '</td><td class="ltr pct-cell" data-label="نسبة الحديد">' + o.pct + '</td><td data-label="أماكن وجوده في مصر">' + o.place.replace(/، /g, "،<br>") + "</td></tr>";
         }).join("") + "</tbody></table></div>";
       sec.appendChild(or);
     }
@@ -515,7 +515,22 @@
       }
       if (w.scrollWidth - w.clientWidth > 2) w.classList.add("is-scrollable");
     });
+    var narrow = window.matchMedia("(max-width:560px)").matches;
+    app.querySelectorAll(".table-wrap table").forEach(function (t) {
+      t.classList.toggle("stacked", narrow);
+      if (narrow && !t.dataset.labelled) {
+        var heads = [].slice.call(t.querySelectorAll("thead th")).map(function (h) { return h.textContent.trim(); });
+        t.querySelectorAll("tbody tr").forEach(function (tr) {
+          [].slice.call(tr.children).forEach(function (td, i) {
+            if (heads[i] && !td.getAttribute("data-label")) td.setAttribute("data-label", heads[i]);
+          });
+        });
+        t.dataset.labelled = "1";
+      }
+    });
   }
+
+  window.addEventListener("resize", function () { if (window.__zt) clearTimeout(window.__zt); window.__zt = setTimeout(wireTables, 180); });
 
   function wireQuizzes() {
     app.querySelectorAll(".q > button").forEach(function (b) {

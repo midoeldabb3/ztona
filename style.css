@@ -287,6 +287,27 @@ th,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line)}
 th{background:color-mix(in srgb,var(--emerald) 14%,var(--card));font-weight:700;font-size:12.5px;color:var(--ink);border-bottom:1px solid color-mix(in srgb,var(--emerald) 30%,var(--line))}
 html[data-theme="dark"] th{background:color-mix(in srgb,var(--emerald) 22%,var(--card));color:#f3efe2}
 tbody tr:last-child td{border-bottom:none}
+
+/* جدول الخامات: أعمدة بعرض محدد على الديسكتوب، وصفوف مكدّسة على الموبايل */
+.table-wrap table{width:100%}
+.table-wrap th:nth-child(1),.table-wrap td:nth-child(1){width:22%}
+.table-wrap th:nth-child(2),.table-wrap td:nth-child(2){width:22%}
+.table-wrap th:nth-child(3),.table-wrap td:nth-child(3){width:16%}
+.table-wrap th:nth-child(4),.table-wrap td:nth-child(4){width:40%}
+.formula-cell{white-space:nowrap;font-size:.94em}
+.pct-cell{white-space:nowrap}
+@media(max-width:560px){
+  .table-wrap table.stacked{display:block;table-layout:auto;border:0}
+  .table-wrap table.stacked thead{display:none}
+  .table-wrap table.stacked tbody{display:block}
+  .table-wrap table.stacked tr{display:block;padding:10px 12px;border-bottom:1px solid var(--line)}
+  .table-wrap table.stacked tr:last-child{border-bottom:none}
+  .table-wrap table.stacked td{display:flex;align-items:baseline;gap:10px;width:auto !important;border:0;padding:2px 0;font-size:12.6px}
+  .table-wrap table.stacked td::before{content:attr(data-label);flex:0 0 40%;color:var(--muted);font-size:11.4px;font-weight:600}
+  .table-wrap table.stacked td.formula-cell{white-space:normal}
+  .table-wrap table.stacked td.formula-cell .ltr{white-space:nowrap}
+}
+
 td.ltr{direction:ltr;text-align:right;font-weight:500}
 
 /* key points */
