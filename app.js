@@ -267,22 +267,33 @@
     /* الزتونة — كل نقطة: رسمة → النقطة → القاعدة جت منين → مثال محلول → اشرحها بكلامك */
     var figs = l.figures || [];
     var figByPoint = {};
-    figs.forEach(function (f, fi) { figByPoint[f.point] = { n: fi + 1, f: f }; });
+    var orphans = [];
+    /* ممكن يكون لنفس النقطة أكتر من مخطط — بنعرضهم كلهم، ومفيش مخطط بيتشال أبدًا */
+    figs.forEach(function (f, fi) {
+      var pt = parseInt(f.point, 10);
+      if (!pt || pt < 1 || pt > l.ztona.length) { orphans.push({ n: fi + 1, f: f }); return; }
+      (figByPoint[pt] = figByPoint[pt] || []).push({ n: fi + 1, f: f });
+    });
 
     var z = el("div", "block ztona");
+    var orphanHtml = orphans.map(function (fg) {
+      return '<figure class="fig zp-fig" id="fig-' + fg.f.id + '">' +
+        '<figcaption class="fig-head"><span class="fig-num">مخطط ' + ar(fg.n) + '</span>' +
+        '<span class="fig-title">' + fg.f.title + '</span></figcaption>' +
+        '<div class="fig-canvas">' + fg.f.svg + '</div>' +
+        '<p class="fig-cap">' + fg.f.caption + '</p></figure>';
+    }).join("");
     var zh = '<div class="block-head">' + ico("spark") + "<h3>الزتونة</h3><p class=\"hint\">" + ar(l.ztona.length) + " نقطة تُحفظ</p></div><ol class=\"zlist\">";
     zh += l.ztona.map(function (t, ti) {
       var rich = typeof t === "object" && t !== null;
       var txt = rich ? t.t : t;
-      var fg = figByPoint[ti + 1];
-      var figHtml = "";
-      if (fg) {
-        figHtml = '<figure class="fig zp-fig" id="fig-' + fg.f.id + '">' +
+      var figHtml = (figByPoint[ti + 1] || []).map(function (fg) {
+        return '<figure class="fig zp-fig" id="fig-' + fg.f.id + '">' +
           '<figcaption class="fig-head"><span class="fig-num">مخطط ' + ar(fg.n) + '</span>' +
           '<span class="fig-title">' + fg.f.title + '</span></figcaption>' +
           '<div class="fig-canvas">' + fg.f.svg + '</div>' +
           '<p class="fig-cap">' + fg.f.caption + '</p></figure>';
-      }
+      }).join("");
       var extra = "";
       if (rich) {
         if (t.why) extra += '<div class="zp-why"><span class="zp-lbl">' + ico("spark") + 'القاعدة جت منين؟</span><p>' + t.why + '</p></div>';
@@ -300,7 +311,7 @@
       }
       return '<li class="zpoint' + (rich ? ' rich' : '') + '"><div class="zp-head"><span class="zp-num">' + ar(ti + 1) + '</span><p class="zp-text">' + txt + '</p></div>' + figHtml + extra + "</li>";
     }).join("");
-    zh += "</ol>";
+    zh += "</ol>" + orphanHtml;
     z.innerHTML = zh;
     sec.appendChild(z);
 
