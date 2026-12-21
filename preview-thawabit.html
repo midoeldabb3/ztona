@@ -72,9 +72,9 @@ button{font-family:inherit}
 .chapter-num{font-size:12px;font-weight:600;color:var(--gold-text);background:var(--gold-soft);border-radius:999px;padding:3px 11px}
 .chapter-head h2{font-family:var(--font-display);font-size:clamp(22px,4vw,28px);margin:0;font-weight:700}
 .chapter-head span.note{color:var(--muted);font-size:13px;margin-right:auto}
-.cards{display:grid;gap:14px}
-@media(min-width:900px){.cards{grid-template-columns:1fr 1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:18px 18px 16px;display:flex;flex-direction:column;gap:11px}
+.cards{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:18px 18px 16px;display:flex;flex-direction:column;gap:11px;min-width:0}
 .card-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .num{width:28px;height:28px;flex:0 0 auto;border-radius:9px;display:grid;place-items:center;background:var(--emerald);color:#f6f2e6;font-size:13px;font-weight:700}
 .tag{font-size:11px;padding:3px 9px;border-radius:999px;border:1px solid var(--line-strong);color:var(--muted)}
@@ -88,7 +88,7 @@ button{font-family:inherit}
 .why .lbl{color:var(--emerald)}
 .ex{background:color-mix(in srgb,var(--paper-2) 70%,transparent);border:1px solid var(--line)}
 .ex .lbl{color:var(--muted)}
-.ex .fx{direction:ltr;text-align:left;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:var(--ink);background:color-mix(in srgb,var(--emerald) 6%,transparent);border-radius:8px;padding:4px 8px;margin-top:6px;display:block;overflow-x:auto;white-space:nowrap}
+.ex .fx{max-width:100%;direction:ltr;text-align:left;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:var(--ink);background:color-mix(in srgb,var(--emerald) 6%,transparent);border-radius:8px;padding:4px 8px;margin-top:6px;display:block;overflow-x:auto;white-space:nowrap}
 .warn{background:var(--gold-soft);border:1px solid color-mix(in srgb,var(--gold) 26%,transparent)}
 .warn .lbl{color:var(--gold-text)}
 .footer{border-top:1px solid var(--line);margin-top:44px;padding:26px clamp(14px,4vw,28px) 44px}
