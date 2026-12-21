@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0f3d2e" />
+<meta name="robots" content="noindex, nofollow" />
+<title>الثوابت — معاينة | زتونة الكيمياء</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f3d2e'/%3E%3Ctext x='32' y='45' font-family='serif' font-size='38' font-weight='700' fill='%23e8c47a' text-anchor='middle'%3E%D8%B2%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --paper:#f6f1e6; --paper-2:#fffdf7; --card:#fffdf8; --ink:#12241e; --muted:#5d7168;
+  --emerald:#0f5132; --emerald-2:#1b7a52; --emerald-soft:#e6efe7;
+  --gold:#b1832f; --gold-text:#7d5f18; --gold-soft:#f0e2c4;
+  --line:rgba(18,36,30,.10); --line-strong:rgba(18,36,30,.18);
+  --shadow-sm:0 1px 2px rgba(18,36,30,.05),0 6px 18px -10px rgba(18,36,30,.25);
+  --shadow-md:0 2px 6px rgba(18,36,30,.06),0 24px 48px -28px rgba(18,36,30,.45);
+  --radius:22px; --radius-sm:14px; --maxw:1080px;
+  --font-body:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-display:"Amiri",Georgia,serif;
+  --red:#a8453d; --red-soft:rgba(168,69,61,.10);
+  --ease:cubic-bezier(.22,.68,0,1);
+}
+html[data-theme="dark"]{
+  --paper:#0a1310; --paper-2:#0e1b16; --card:#101f19; --ink:#f1ebdf; --muted:#9db0a6;
+  --emerald:#2f9b6c; --emerald-2:#3fb681; --emerald-soft:rgba(63,182,129,.12);
+  --gold:#dcb570; --gold-text:#dcb570; --gold-soft:rgba(220,181,112,.14);
+  --line:rgba(255,255,255,.09); --line-strong:rgba(255,255,255,.16);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.3),0 8px 24px -14px rgba(0,0,0,.8);
+  --shadow-md:0 2px 8px rgba(0,0,0,.35),0 30px 60px -30px rgba(0,0,0,.9);
+  --red:#e08b82; --red-soft:rgba(224,139,130,.12);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--font-body);background:var(--paper);color:var(--ink);line-height:1.75;font-size:16px;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font-family:inherit}
+.orbs{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+@media(max-width:819px){.orbs{display:none}}
+.orb{position:absolute;border-radius:50%;opacity:.5}
+.orb-1{width:46vmax;height:46vmax;top:-18vmax;right:-10vmax;background:radial-gradient(circle at 30% 30%,rgba(27,122,82,.32),transparent 70%)}
+.orb-2{width:38vmax;height:38vmax;bottom:-14vmax;left:-8vmax;background:radial-gradient(circle at 50% 50%,rgba(177,131,47,.26),transparent 70%)}
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px clamp(14px,4vw,32px);background:var(--paper);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand-mark{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(150deg,var(--emerald),#0a3b25 70%);color:#f3d9a4;font-family:var(--font-display);font-size:25px;line-height:1;box-shadow:0 8px 18px -10px rgba(15,81,50,.9),inset 0 1px 0 rgba(255,255,255,.18);padding-bottom:4px}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-text strong{font-family:var(--font-display);font-size:22px;font-weight:700}
+.brand-text small{font-size:11.5px;color:var(--muted)}
+.topbar-actions{display:flex;align-items:center;gap:8px}
+.icon-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line-strong);background:color-mix(in srgb,var(--card) 70%,transparent);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:500;cursor:pointer}
+.icon-btn.square{padding:8px;width:38px;height:38px;justify-content:center}
+.preview-pill{font-size:11.5px;padding:4px 11px;border-radius:999px;background:var(--gold-soft);color:var(--gold-text);border:1px solid color-mix(in srgb,var(--gold) 35%,transparent);font-weight:600}
+.app{max-width:var(--maxw);margin:0 auto;padding:0 clamp(14px,4vw,28px) 40px}
+.banner{display:flex;gap:10px;align-items:flex-start;margin:18px 0 0;padding:12px 16px;border-radius:var(--radius-sm);background:var(--gold-soft);border:1px solid color-mix(in srgb,var(--gold) 32%,transparent);color:var(--gold-text);font-size:13.5px;line-height:1.7}
+.banner b{font-weight:700}
+.hero{padding:clamp(22px,5vw,44px) 0 6px;text-align:center}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:500;letter-spacing:.4px;color:var(--emerald);background:var(--emerald-soft);border:1px solid color-mix(in srgb,var(--emerald) 22%,transparent);padding:6px 14px;border-radius:999px;margin-bottom:16px}
+.hero h1{font-family:var(--font-display);font-size:clamp(34px,7vw,54px);line-height:1.15;margin:0 0 10px;font-weight:700}
+.hero p{margin:0 auto;max-width:640px;color:var(--muted);font-size:15.5px}
+.stats{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0 4px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);background:color-mix(in srgb,var(--card) 80%,transparent);border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+.chip strong{color:var(--ink);font-weight:600}
+.filters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:22px 0 6px;position:sticky;top:60px;z-index:20;padding:10px 0;background:linear-gradient(var(--paper) 70%,transparent)}
+.fbtn{border:1px solid var(--line-strong);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:500;cursor:pointer;transition:.2s var(--ease)}
+.fbtn[aria-pressed="true"]{background:var(--emerald);border-color:var(--emerald);color:#f6f2e6}
+.chapter{margin-top:34px}
+.chapter-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:16px}
+.chapter-num{font-size:12px;font-weight:600;color:var(--gold-text);background:var(--gold-soft);border-radius:999px;padding:3px 11px}
+.chapter-head h2{font-family:var(--font-display);font-size:clamp(22px,4vw,28px);margin:0;font-weight:700}
+.chapter-head span.note{color:var(--muted);font-size:13px;margin-right:auto}
+.cards{display:grid;gap:14px}
+@media(min-width:900px){.cards{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:18px 18px 16px;display:flex;flex-direction:column;gap:11px}
+.card-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.num{width:28px;height:28px;flex:0 0 auto;border-radius:9px;display:grid;place-items:center;background:var(--emerald);color:#f6f2e6;font-size:13px;font-weight:700}
+.tag{font-size:11px;padding:3px 9px;border-radius:999px;border:1px solid var(--line-strong);color:var(--muted)}
+.tag.video{background:var(--emerald-soft);border-color:color-mix(in srgb,var(--emerald) 28%,transparent);color:var(--emerald);font-weight:600}
+.tag.book{background:var(--gold-soft);border-color:color-mix(in srgb,var(--gold) 30%,transparent);color:var(--gold-text);font-weight:600}
+.tag.fix{background:var(--red-soft);border-color:color-mix(in srgb,var(--red) 30%,transparent);color:var(--red);font-weight:600}
+.card h3{font-size:16.5px;line-height:1.65;margin:0;font-weight:700}
+.field{border-radius:var(--radius-sm);padding:10px 12px;font-size:13.8px;line-height:1.75}
+.field .lbl{display:block;font-size:11.5px;font-weight:600;margin-bottom:3px;opacity:.85}
+.why{background:var(--emerald-soft);border:1px solid color-mix(in srgb,var(--emerald) 16%,transparent)}
+.why .lbl{color:var(--emerald)}
+.ex{background:color-mix(in srgb,var(--paper-2) 70%,transparent);border:1px solid var(--line)}
+.ex .lbl{color:var(--muted)}
+.ex .fx{direction:ltr;text-align:left;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:var(--ink);background:color-mix(in srgb,var(--emerald) 6%,transparent);border-radius:8px;padding:4px 8px;margin-top:6px;display:block;overflow-x:auto;white-space:nowrap}
+.warn{background:var(--gold-soft);border:1px solid color-mix(in srgb,var(--gold) 26%,transparent)}
+.warn .lbl{color:var(--gold-text)}
+.footer{border-top:1px solid var(--line);margin-top:44px;padding:26px clamp(14px,4vw,28px) 44px}
+.footer-inner{max-width:var(--maxw);margin:0 auto;text-align:center}
+.footer-line{margin:0;font-family:var(--font-display);font-size:17px}
+.footer-sub{margin:6px 0 0;font-size:12.5px;color:var(--muted)}
+.src{margin:14px auto 0;max-width:760px;font-size:12.5px;color:var(--muted);text-align:center}
+.card[hidden]{display:none!important}
+@media(max-width:520px){.filters{top:56px}.card{padding:15px}}
+</style>
+<script>
+try{var t=localStorage.getItem("ztona.theme");if(!t)t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}
+</script>
+</head>
+<body>
+<div class="orbs" aria-hidden="true"><span class="orb orb-1"></span><span class="orb orb-2"></span></div>
+<header class="topbar">
+  <a class="brand" href="https://midoeldabb3.github.io/ztona/">
+    <span class="brand-mark">ز</span>
+    <span class="brand-text"><strong>زتونة</strong><small>كيمياء · تالتة ثانوي</small></span>
+  </a>
+  <div class="topbar-actions">
+    <span class="preview-pill">معاينة</span>
+    <button class="icon-btn square" id="themeToggle" type="button" title="الوضع الليلي" aria-label="تبديل الوضع الليلي">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z"/></svg>
+    </button>
+  </div>
+</header>
+<main class="app">
+  <div class="banner"><span>👀</span><span><b>نسخة معاينة.</b> القسم ده لسه مش على الموقع ومش في النافيجيشن. راجعه الأول، ولو موافق بنحطه في مكانه.</span></div>
+  <section class="hero">
+    <span class="kicker">قسم جديد · الثوابت</span>
+    <h1>الثوابت</h1>
+    <p>القواعد اللي بتحل بيها معظم أسئلة الكيميا: القاعدة في سطر، وليه هي كده، ومثال محلول من المنهج، والاستثناء اللي بيضيّع الدرجة.</p>
+    <div class="stats">
+      <span class="chip"><strong id="statTotal">٣٠</strong> ثابت</span>
+      <span class="chip"><strong>١٠</strong> من فيديو مستر محمد صلاح</span>
+      <span class="chip"><strong>٢٠</strong> إضافة من المنهج</span>
+      <span class="chip">٥ أبواب</span>
+    </div>
+  </section>
+  <div class="filters" role="group" aria-label="فلترة الثوابت">
+    <button class="fbtn" type="button" data-filter="all" aria-pressed="true">الكل</button>
+    <button class="fbtn" type="button" data-filter="video" aria-pressed="false">من الفيديو</button>
+    <button class="fbtn" type="button" data-filter="book" aria-pressed="false">إضافة من المنهج</button>
+  </div>
+  <section class="chapter" id="ch1">
+    <div class="chapter-head"><span class="chapter-num">الباب الأول</span><h2>العناصر الانتقالية</h2><span class="note">٣ ثوابت</span></div>
+    <div class="cards">
+      <article class="card" data-src="book">
+        <div class="card-top"><span class="num">١</span><span class="tag book">إضافة من المنهج</span></div>
+        <h3>العنصر الانتقالي هو اللي عنده تحت مستوى d غير مكتمل — في الذرة أو في إحدى حالات تأكسده.</h3>
+        <div class="field why"><span class="lbl">ليه؟</span>عدم اكتمال d هو أصل الخواص الانتقالية: تعدد حالات التأكسد، الأيونات الملونة، النشاط الحفزي، والبارامغناطيسية. لو d ممتلئ في الذرة وفي كل حالات التأكسد، الخواص دي بتختفي.</div>
+        <div class="field ex"><span class="lbl">مثال محلول</span>Fe (3d⁶ 4s²) انتقالي. وCu²⁺ (3d⁹) انتقالي برضه رغم إن ذرة Cu فيها 3d¹⁰.<span class="fx">Fe: [Ar] 3d6 4s2  ·  Cu2+: [Ar] 3d9</span></div>
+        <div class="field warn"><span class="lbl">خد بالك</span>الزنك Zn (3d¹⁰ 4s²) مش عنصر انتقالي بالتعريف، لأن d ممتلئ في الذرة وفي Zn²⁺. لكنه بيتدرس مع السلسلة الانتقالية الأولى (Sc → Zn) فمتحسبهوش غلط.</div>
+      </article>
+      <article class="card" data-src="book">
+        <div class="card-top"><span class="num">٢</span><span class="tag book">إضافة من المنهج</span></div>
+        <h3>الأيون اللي فيه إلكترونات منفردة بارامغناطيسي، واللي كل إلكتروناته مزدوجة ديامغناطيسي.</h3>
+        <div class="field why"><span class="lbl">ليه؟</span>الإلكترون المنفرد ليه عزم مغناطيسي فبيتجذب للمجال المغناطيسي، والإلكترونات المزدوجة بتلغي عزم بعضها فالمادة بتتنافر مع المجال.</div>
+        <div class="field ex"><span class="lbl">مثال محلول</span>Fe³⁺ (3d⁵) فيه ٥ إلكترونات منفردة → بارامغناطيسي. Zn²⁺ (3d¹⁰) كله مزدوج → ديامغناطيسي.<span class="fx">Fe3+: 3d5 (5 unpaired)  ·  Zn2+: 3d10 (0 unpaired)</span></div>
+        <div class="field warn"><span class="lbl">خد بالك</span>العبرة بحالة التأكسد مش بالذرة: Cu ذرتها 3d¹⁰ 4s¹ فيها إلكترون منفرد، لكن Cu⁺ (3d¹⁰) ديامغناطيسي.</div>
+      </article>
+      <article class="card" data-src="book">
+        <div class="card-top"><span class="num">٣</span><span class="tag book">إضافة من المنهج</span></div>
+        <h3>الفلز الأنشط بيزيح الفلز الأقل نشاطًا من محلول ملحه.</h3>
+        <div class="field why"><span class="lbl">ليه؟</span>الأنشط بيتأكسد أسهل (جهد اختزاله أقل)، فبيدّي إلكتروناته وبيختزل أيون الفلز الأقل نشاطًا على سطحه.</div>
+        <div class="field ex"><span class="lbl">مثال محلول</span>لوح زنك في محلول كبريتات النحاس: لون المحلول الأزرق بيبهت، ونحاس أحمر بيترسب على الزنك.<span class="fx">Zn + CuSO4 → ZnSO4 + Cu</span></div>
+        <div class="field warn"><span class="lbl">خد بالك</span>العكس مبيحصلش: نحاس في محلول كبريتات الزنك مفيش تفاعل. والترتيب من جهود الاختزال القياسية، مش من شكل الفلز.</div>
+      </article>
+    </div>
+  </section>
+
+  <section class="chapter" id="ch2">
+    <div class="chapter-head"><span class="chapter-num">الباب الثاني</span><h2>التحليل الكيميائي</h2><span class="note">٨ ثوابت · ٥ من الفيديو</span></div>
+    <div class="cards">
+      <article class="card" data-src="video">
+        <div class="card-top"><span class="num">٤</span><span class="tag video">من الفيديو</span><span class="tag fix">اتظبطت</span></div>
+        <h3>الحمض الأكسجيني لما يتفكك، الغاز اللي بيطلع أكسيد أقل بأكسجين واحد.</h3>
+        <div class="field why"><span class="lbl">ليه؟</span>الحمض الأكسجيني أصله أكسيد حمضي + ماء. التفكك بينزع ذرة أكسجين، فالأكسيد الناتج ينزل درجة واحدة: HNO3 → NO2، وH2CO3 → CO2.</div>
+        <div class="field ex"><span class="lbl">مثال محلول</span>نترات + حمض كبريتيك مركز: بتطلع أبخرة بنية من NO2 (وبيتأكد باختبار الحلقة البنية).<span class="fx">4HNO3 → 4NO2 + O2 + 2H2O   ·   H2CO3 → H2O + CO2</span></div>
+        <div class="field warn"><span class="lbl">خد بالك</span>القاعدة للتفكك الحراري أو الضوئي للحمض نفسه، مش لكل تفاعل. مع الفلزات الناتج بيتغير بالتركيز: HNO3 المخفف مع النحاس بيدي NO (أقل بأكسجينين) والمركز بيدي NO2. ومش كل حمض أكسجيني بيمشي عليها: H3PO4 ثابت، وHClO بيدي HCl + O2. وكمان الناتج مش لوحده، O2 وH2O بيطلعوا معاه.</div>
+      </article>
+      <article class="card" data-src="video">
+        <div class="card-top"><span class="num">٥</span><span class="tag video">من الفيديو</span></div>
+        <h3>أي تجربة تأكيدية بتتعمل في محلول: الملح والكاشف الاتنين لازم يكونوا دايبين (aq).</h3>
+        <div class="field why"><span class="lbl">ليه؟</span>التفاعل الأيوني بيحصل بين أيونات حرة في الماء. المادة الصلبة مالهاش أيونات حرة، فمفيش ترسيب ولا تغير لون.</div>
+        <div class="field ex"><span class="lbl">مثال محلول</span>كشف الكلوريد: محلول الملح + محلول نترات الفضة → راسب أبيض.<span class="fx">Ag+ (aq) + Cl- (aq) → AgCl (white ppt)</span></div>
+        <div class="field warn"><span class="lbl">خد بالك</span>لو الملح نفسه شحيح الذوبان، دوّبه الأول وبعدين كشّف: AgCl في محلول النشادر، وBaSO4 في حمض الكبريتيك المركز. واختبار اللهب بيتعمل على الملح نفسه، مش على محلول.</div>
+      </article>
+      <article class="card" data-src="video">
+        <div class="card-top"><span class="num">٦</span><span class="tag video">من الفيديو</span><span class="tag fix">اتظبطت</span></div>
+        <h3>كواشف الكشف بتشتغل بطريقتين: يا بترسّب، يا بتأكسد أو تختزل.</h3>
+        <div class="field why"><span class="lbl">ليه؟</span>الكاشف لازم يعمل حاجة تشوفها: راسب بلونه، أو تغير حالة تأكسد بيغيّر اللون أو بيطلّع غاز.</div>
+        <div class="field ex"><span class="lbl">مثال محلول</span>ترسيب: كلوريد الباريوم بيدي راسب BaSO4 أبيض. أكسدة: حمض الكبريتيك المركز بيأكسد اليوديد لليود (بخار بنفسجي).<span class="fx">Ba2+ + SO4(2-) → BaSO4 (white)   ·   2I- → I2 (violet vapour)</span></div>
+        <div class="field warn"><span class="lbl">خد بالك</span>فيه طريقة تالتة مش ترسيب ولا أكسدة: إزاحة الحمض. HCl المخفف مع الكربونات بيطلّع CO2، وH2SO4 المركز مع الهاليدات بيطلّع HCl أو HBr. وكمان كاشف الحلقة البنية (Fe²⁺) عامل مختزل مش مؤكسد.</div>
+      </article>
+      <article class="card" data-src="video">
+        <div class="card-top"><span class="num">٧</span><span class="tag video">من الفيديو</span><span class="tag fix">اتظبطت</span></div>
+        <h3>تفاعلات الكشف عن الكاتيونات في المجاميع التحليلية كلها تفاعلات ترسيب.</h3>
+        <div class="field why"><span class="lbl">ليه؟</span>كل مجموعة ليها كاشف مشترك بيرسّب كاتيوناتها في صورة ملح شحيح الذوبان، والراسب ده هو اللي بيفصل المجموعة عن اللي بعدها.</div>
+        <div class="field ex"><span class="lbl">مثال محلول</span>المجموعة الأولى: إضافة حمض هيدروكلوريك مخفف بتدي راسب أبيض من كلوريد الفضة والرصاص.<span class="fx">Ag+ + Cl- → AgCl (white ppt)</span></div>
+        <div class="field warn"><span class="lbl">خد بالك</span>المجموعة السادسة استثناء: الصوديوم والبوتاسيوم بيتكشفوا باختبار اللهب، والأمونيوم بيتكشف بتسخينه مع هيدروكسيد الصوديوم وتصاعد غاز النشادر. الاتنين مش ترسيب، ومتحسبهمش غلط.</div>
+      </article>
+      <article class="card" data-src="video">
+        <div class="card-top"><span class="num">٨</span><span class="tag video">من الفيديو</span><span class="tag fix">اتظبطت</span></div>
+        <h3>أي راسب هيدروكسيد بيدوب في الأحماض.</h3>
+        <div class="field why"><span class="lbl">ليه؟</span>الهيدروكسيد قاعدة، والحمض بيعادلها ويكوّن ملح دايب وماء، فالراسب بيختفي والمحلول بيصفى.</div>
+        <div class="field ex"><span class="lbl">مثال محلول</span>راسب هيدروكسيد الحديد الثلاثي البني بيدوب في حمض الهيدروكلوريك ويدّي محلول أصفر.<span class="fx">Fe(OH)3 + 3HCl → FeCl3 + 3H2O</span></div>
+        <div class="field warn"><span class="lbl">خد بالك</span>الهيدروكسيدات الأمفوتيرية (Al(OH)3، Zn(OH)2، Pb(OH)2) بتدوب كمان في زيادة هيدروكسيد الصوديوم لتكوين ألومينات وزنكات. وAgOH غير ثابت وبيتحول لـ Ag2O البني، واللي بيدوب في محلول النشادر.</div>
+      </article>
+      <article class="card" data-src="book">
+        <div class="card-top"><span class="num">٩</span><span class="tag book">إضافة من المنهج</span></div>
+        <h3>عند نقطة التعادل في المعايرة: عدد مولات H⁺ = عدد مولات OH⁻.</h3>
+        <div class="field why"><span class="lbl">ليه؟</span>التعادل معناه إن كل أيون هيدروجين اتقابل بأيون هيدروكسيد، من غير زيادة من أي ناحية، فالمحلول بقى متعادل.</div>
+        <div class="field ex"><span class="lbl">مثال محلول</span>٢٥ مل من HCl تركيزه 0.1 مولاري اتعادلوا مع ٢٠ مل NaOH، يبقى تركيز القاعدة 0.125 مولاري.<span class="fx">n1 M1 V1 = n2 M2 V2 → 0.1 x 25 = M x 20 → M = 0.125 M</span></div>
+        <div class="field warn"><span class="lbl">خد بالك</span>لو الحمض أو القاعدة متعدد الأيونات (H2SO4، Ca(OH)2) لازم تدخل عدد الأيونات في القانون. ولو السؤال بعد نقطة التعادل (زيادة) بتطرح مش بتساوي.</div>
+      </article>
+      <article class="card" data-src="book">
+        <div class="card-top"><span class="num">١٠</span><span class="tag book">إضافة من المنهج</span></div>
+        <h3>الدليل بيتختار على حسب نوع المعايرة، مش أي دليل ينفع مع أي معايرة.</h3>
+        <div class="field why"><span class="lbl">ليه؟</span>كل دليل بيتغير لونه في مدى pH معين، فلازم مدى تغيره يقع على pH نقطة التعادل.</div>
+        <div class="field ex"><span class="lbl">مثال محلول</span>حمض ضعيف مع قاعدة قوية: الفينولفثالين (نقطة التعادل قاعدية). وقاعدة ضعيفة مع حمض قوي: الميثيل البرتقالي (نقطة التعادل حمضية).<span class="fx">phenolphthalein: 8.2 – 10.0   ·   methyl orange: 3.1 – 4.4</span></div>
+        <div class="field warn"><span class="lbl">خد بالك</span>الفينولفثالين عديم اللون في الوسط الحمضي ووردي في القاعدي. والميثيل البرتقالي أحمر في الحمضي وأصفر في القاعدي. متعكسهمش في السؤال.</div>
+      </article>
+      <article class="card" data-src="book">
+        <div class="card-top"><span class="num">١١</span><span class="tag book">إضافة من المنهج</span></div>
+        <h3>في التحليل الكتلي بالترسيب، كتلة الراسب بتديك كتلة العنصر بنسبة الكتل المولية.</h3>
+        <div class="field why"><span class="lbl">ليه؟</span>كل مول من الراسب فيه عدد ثابت من مولات العنصر، فالنسبة بين كتلة العنصر وكتلة الراسب ثابتة مهما كانت كمية العينة.</div>
+        <div class="field ex"><span class="lbl">مثال محلول</span>تقدير الكلوريد براسب AgCl: كتلة الكلور = كتلة الراسب × (35.5 ÷ 143.5).<span class="fx">mass Cl = mass AgCl x (35.5 / 143.5)</span></div>
+        <div class="field warn"><span class="lbl">خد بالك</span>راجع الصيغة قبل ما تضرب: BaSO4 فيه ذرة كبريت واحدة لكل مول، لكن Ca3(PO4)2 فيه ذرتين فوسفور لكل مول. والنسبة اللي بتستخدمها لازم تكون من الصيغة الصح.</div>
+      </article>
+    </div>
+  </section>
+  <section class="chapter" id="ch3">
+    <div class="chapter-head"><span class="chapter-num">الباب الثالث</span><h2>الاتزان الكيميائي</h2><span class="note">١٠ ثوابت · ٤ من الفيديو</span></div>
+    <div class="cards">
+      <article class="card" data-src="video">
+        <div class="card-top"><span class="num">١٢</span><span class="tag video">من الفيديو</span></div>
+        <h3>أي اتزان: معدل التفاعل الأمامي = معدل التفاعل العكسي، والتركيزات ثابتة.</h3>
+        <div class="field why"><span class="lbl">ليه؟</span>الاتزان ديناميكي: التفاعلين شغالين في نفس الوقت وبنفس السرعة، فمفيش تغير في التركيزات ولا في أي خاصية ظاهرة.</div>
+        <div class="field ex"><span class="lbl">مثال محلول</span>محلول مشبع من ملح شحيح الذوبان: معدل الذوبان = معدل الترسيب، وتركيز الأيونات ثابت.</div>
+        <div class="field warn"><span class="lbl">خد بالك</span>ثبات التركيزات مش معناه تساويها. والاتزان مبيوقفش التفاعل. تغيير التركيز أو الضغط بيزح موضع الاتزان، لكن بيفضل اتزان.</div>
+      </article>
+      <article class="card" data-src="video">
+        <div class="card-top"><span class="num">١٣</span><span class="tag video">من الفيديو</span></div>
+        <h3>ثابت الاتزان K ما بيتغيرش إلا بتغير درجة الحرارة.</h3>
+        <div class="field why"><span class="lbl">ليه؟</span>K دالة لدرجة الحرارة بس. التركيز والضغط بيغيروا موضع الاتزان مش قيمته، والحفاز بيوصل للاتزان أسرع بس.</div>
+        <div class="field ex"><span class="lbl">مثال محلول</span>في تكوين النشادر: زيادة الضغط بتزود الناتج وK زي ما هي. ورفع درجة الحرارة بيقلل K لأن التفاعل طارد للحرارة.</div>
+        <div class="field warn"><span class="lbl">خد بالك</span>K بتتغير شكلها لو المعادلة انعكست (بتقلب) أو اتضربت في رقم (بتترفع لأس الرقم). دي مش تغيير في K، دي تعبير مختلف لنفس التفاعل. وKw برضه بيتغير بالحرارة.</div>
+      </article>
+      <article class="card" data-src="video">
+        <div class="card-top"><span class="num">١٤</span><span class="tag video">من الفيديو</span><span class="tag fix">اتظبطت</span></div>
+        <h3>pX = −log X: الأس عكسي مع التركيز — pH مع [H⁺]، وpOH مع [OH⁻]، وpKa مع Ka.</h3>
+        <div class="field why"><span class="lbl">ليه؟</span>اللوغاريتم بيقلب العلاقة، فزيادة التركيز بتنقص الأس. كل ما التركيز يزيد ١٠ أضعاف، الأس يقل بواحد.</div>
+        <div class="field ex"><span class="lbl">مثال محلول</span>محلول [H⁺] فيه 10⁻³ مولاري → pH = 3. ولو التركيز بقى 10⁻⁵ → pH = 5.<span class="fx">pH = -log[H+]  ·  pH + pOH = 14 (at 25 C)</span></div>
+        <div class="field warn"><span class="lbl">خد بالك</span>العلاقة لوغاريتمية مش تناسب عكسي حسابي: مضاعفة [H⁺] بتنقص pH بمقدار 0.3 تقريبًا، مش للنص. ومجموع pH + pOH = 14 عند 25°م بس، لأن Kw بيتغير بالحرارة.</div>
+      </article>
+      <article class="card" data-src="video">
+        <div class="card-top"><span class="num">١٥</span><span class="tag video">من الفيديو</span><span class="tag fix">اتظبطت</span></div>
+        <h3>Ksp: الأس = عدد الأيونات، والمعامل = m مرفوعًا لـ m × n مرفوعًا لـ n.</h3>
+        <div class="field why"><span class="lbl">ليه؟</span>كل أيون بيطلع بتركيز = عدد أيوناته × ذوبانية الملح. وKsp حاصل ضرب التركيزات، كل واحد مرفوع لأس عدده في المعادلة.</div>
+        <div class="field ex"><span class="lbl">مثال محلول</span>ملح ثنائي الأيونات زي AgCl بيدي X². ثلاثي زي CaF2 بيدي 4X³. ورباعي زي Al(OH)3 بيدي 27X⁴. وخماسي زي Ba3(PO4)2 بيدي 108X⁵.<span class="fx">AgCl: X2  ·  CaF2: 4X3  ·  Al(OH)3: 27X4  ·  Ba3(PO4)2: 108X5</span></div>
+        <div class="field warn"><span class="lbl">خد بالك</span>أشهر غلطة إن الطالب يكتب Ba3(PO4)2 = X⁵ وينسى الـ 108. "الأس = عدد الأيونات" صح، لكن المعامل مش دايمًا 1 ولا 4. القاعدة العامة: Ksp = m^m · n^n · X^(m+n).</div>
+      </article>
+      <article class="card" data-src="book">
+        <div class="card-top"><span class="num">١٦</span><span class="tag book">إضافة من المنهج</span></div>
+        <h3>قاعدة لوشاتلييه: النظام بيقاوم التغير، فبيزح الاتزان في الاتجاه اللي يقلل تأثيره.</h3>
+        <div class="field why"><span class="lbl">ليه؟</span>أي زيادة في تركيز أو ضغط أو حرارة بتخلي النظام يستهلك الزيادة دي، فيتحرك ناحية النواتج أو المتفاعلات حسب الحالة.</div>
+        <div class="field ex"><span class="lbl">مثال محلول</span>في تكوين النشادر: زيادة تركيز النيتروجين بتزح الاتزان ناحية النشادر.<span class="fx">N2 + 3H2 ⇌ 2NH3</span></div>
+        <div class="field warn"><span class="lbl">خد بالك</span>الحفاز مبيزحش الاتزان. وزيادة الحرارة بتزح ناحية التفاعل الماص للحرارة، وبتقلل K لو التفاعل طارد.</div>
+      </article>
+      <article class="card" data-src="book">
+        <div class="card-top"><span class="num">١٧</span><span class="tag book">إضافة من المنهج</span></div>
+        <h3>زيادة الضغط بتزح الاتزان ناحية عدد المولات الغازية الأقل، ولو العدد متساوي مفيش تأثير.</h3>
+        <div class="field why"><span class="lbl">ليه؟</span>تقليل الحجم بيرفع الضغط، والنظام بيقلله بتقليل عدد جزيئات الغاز، فبيتحرك ناحية الجهة اللي فيها مولات غازية أقل.</div>
+        <div class="field ex"><span class="lbl">مثال محلول</span>في تكوين النشادر: ٤ مولات غاز بتدي ٢، فزيادة الضغط بتزود الناتج.<span class="fx">N2(g) + 3H2(g) ⇌ 2NH3(g)   (4 → 2)</span></div>
+        <div class="field warn"><span class="lbl">خد بالك</span>لو عدد المولات الغازية متساوي على الجهتين (زي H2 + I2 ⇌ 2HI) الضغط مبيعملش أي تأثير. ولو مفيش غازات أصلاً، الضغط ملوش علاقة.</div>
+      </article>
+      <article class="card" data-src="book">
+        <div class="card-top"><span class="num">١٨</span><span class="tag book">إضافة من المنهج</span></div>
+        <h3>الحفاز بيوصل للاتزان أسرع، ومبيغيرش موضع الاتزان ولا قيمة K.</h3>
+        <div class="field why"><span class="lbl">ليه؟</span>الحفاز بيقلل طاقة التنشيط للاتجاهين بنفس المقدار، فالسرعتين بتزيدوا مع بعض وبيوصلوا للاتزان أسرع.</div>
+        <div class="field ex"><span class="lbl">مثال محلول</span>الحديد حفاز في تكوين النشادر: النسبة النهائية من النشادر زي ما هي، بس بتوصلها في وقت أقل.</div>
+        <div class="field warn"><span class="lbl">خد بالك</span>الحفاز مش بيزود كمية الناتج. ولو التفاعل مش بيوصل للاتزان في الظروف دي، الحفاز مش بيخليه يتزن.</div>
+      </article>
+      <article class="card" data-src="book">
+        <div class="card-top"><span class="num">١٩</span><span class="tag book">إضافة من المنهج</span></div>
+        <h3>الماء النقي عند 25°م: [H⁺] = [OH⁻] = 10⁻⁷ مولاري، وKw = 10⁻¹⁴، ومجموع pH + pOH = 14.</h3>
+        <div class="field why"><span class="lbl">ليه؟</span>تأين الماء بينتج أيون هيدروجين وأيون هيدروكسيد بنفس العدد، وحاصل ضربهم ثابت عند درجة الحرارة الواحدة.</div>
+        <div class="field ex"><span class="lbl">مثال محلول</span>محلول [H⁺] فيه 10⁻⁴: يبقى pH = 4 وpOH = 10 و[OH⁻] = 10⁻¹⁰.<span class="fx">[H+][OH-] = Kw = 10^-14  ·  pH + pOH = 14</span></div>
+        <div class="field warn"><span class="lbl">خد بالك</span>في أي محلول مائي — حمضي أو قاعدي — حاصل ضرب [H⁺] في [OH⁻] بيساوي Kw. والمجموع 14 عند 25°م بس.</div>
+      </article>
+      <article class="card" data-src="book">
+        <div class="card-top"><span class="num">٢٠</span><span class="tag book">إضافة من المنهج</span></div>
+        <h3>التميؤ: ملح حمض ضعيف مع قاعدة قوية → محلول قاعدي. حمض قوي مع قاعدة ضعيفة → حمضي. قوي مع قوي → متعادل.</h3>
+        <div class="field why"><span class="lbl">ليه؟</span>الأيون الضعيف بيتفاعل مع الماء وبيطلع OH⁻ أو H⁺، فبيحدد طبيعة المحلول. الأيون القوي مبيتميّهش.</div>
+        <div class="field ex"><span class="lbl">مثال محلول</span>أسيتات الصوديوم محلوله قاعدي، وكلوريد الأمونيوم محلوله حمضي، وكلوريد الصوديوم متعادل.<span class="fx">CH3COONa → basic   ·   NH4Cl → acidic   ·   NaCl → neutral</span></div>
+        <div class="field warn"><span class="lbl">خد بالك</span>الملح اللي من حمض ضعيف وقاعدة ضعيفة بيتوقف على الأقوى (Ka مقابل Kb). والتميؤ مش معناه إن الملح مش بيتفكك — الملح بيتفكك كله، الأيون هو اللي بيتميّه.</div>
+      </article>
+      <article class="card" data-src="book">
+        <div class="card-top"><span class="num">٢١</span><span class="tag book">إضافة من المنهج</span></div>
+        <h3>Ksp: لو حاصل ضرب تركيزات الأيونات أقل من Ksp مفيش راسب، ولو أكبر بيترسب.</h3>
+        <div class="field why"><span class="lbl">ليه؟</span>Ksp هو أقصى حاصل ضرب ممكن عند الاتزان. أي حاصل أكبر منه معناها أيونات زيادة، فلازم تتسحب في صورة راسب.</div>
+        <div class="field ex"><span class="lbl">مثال محلول</span>خلط محلول نترات الفضة مع محلول كلوريد الصوديوم: لو [Ag⁺][Cl⁻] أكبر من Ksp بيدّي راسب أبيض.<span class="fx">Q = [Ag+][Cl-]  ·  Q > Ksp → ppt</span></div>
+        <div class="field warn"><span class="lbl">خد بالك</span>المقارنة بعد الخلط، يعني بالتركيزات بعد التخفيف في الحجم الكلي — مش بتركيزات المحلولين قبل الخلط. ولو الحاصل ساوي Ksp بالظبط، المحلول مشبع ومفيش ترسيب زيادة.</div>
+      </article>
+    </div>
+  </section>
+  <section class="chapter" id="ch4">
+    <div class="chapter-head"><span class="chapter-num">الباب الرابع</span><h2>الكيمياء الكهربية</h2><span class="note">٦ ثوابت · ١ من الفيديو</span></div>
+    <div class="cards">
+      <article class="card" data-src="video">
+        <div class="card-top"><span class="num">٢٢</span><span class="tag video">من الفيديو</span><span class="tag fix">اتظبطت</span></div>
+        <h3>الأنود أكسدة والكاثود اختزال، والإلكترونات بتتحرك من الأنود للكاثود في السلك الخارجي.</h3>
+        <div class="field why"><span class="lbl">ليه؟</span>الأنود هو القطب اللي بيفقد إلكترونات (أكسدة)، والكاثود بيكسبها (اختزال). فالإلكترونات لازم تمشي من الأنود للكاثود في السلك الخارجي.</div>
+        <div class="field ex"><span class="lbl">مثال محلول</span>خلية الزنك والنحاس: الزنك بيتأكسد عند الأنود، وأيونات النحاس بتتختزل عند الكاثود.<span class="fx">Anode: Zn → Zn2+ + 2e-   ·   Cathode: Cu2+ + 2e- → Cu</span></div>
+        <div class="field warn"><span class="lbl">خد بالك</span>التيار الاصطلاحي عكس اتجاه الإلكترونات، يعني من الكاثود للأنود في الدائرة الخارجية. الإشارة بتتغير بين الخلايا (الأنود سالب في الجلفانية وموجب في الإلكتروليتية) لكن "أنود أكسدة وكاثود اختزال" ثابتة في كل الحالات.</div>
+      </article>
+      <article class="card" data-src="book">
+        <div class="card-top"><span class="num">٢٣</span><span class="tag book">إضافة من المنهج</span></div>
+        <h3>القوة الدافعة الكهربية = جهد اختزال الكاثود − جهد اختزال الأنود، ولو الناتج موجب التفاعل تلقائي.</h3>
+        <div class="field why"><span class="lbl">ليه؟</span>الخلية بتشتغل لما الكاثود جهده أعلى من الأنود، فالفرق الموجب هو اللي بيدفع الإلكترونات في السلك.</div>
+        <div class="field ex"><span class="lbl">مثال محلول</span>خلية زنك ونحاس: 0.34 − (−0.76) = 1.1 فولت، تلقائية.<span class="fx">emf = E(cathode) - E(anode) = 0.34 - (-0.76) = 1.10 V</span></div>
+        <div class="field warn"><span class="lbl">خد بالك</span>لو طلع الناتج سالب، يبقى الاتجاه اللي كتبته مش هو التلقائي — اعكسه. والجهود القياسية بتتقاس عند 25°م وتركيز 1 مولاري.</div>
+      </article>
+      <article class="card" data-src="book">
+        <div class="card-top"><span class="num">٢٤</span><span class="tag book">إضافة من المنهج</span></div>
+        <h3>الفلز الأنشط هو الأنود في الخلية الجلفانية، والأقل نشاطًا هو الكاثود.</h3>
+        <div class="field why"><span class="lbl">ليه؟</span>الأنشط بيتأكسد أسهل (جهد اختزاله أقل)، فبيبقى القطب اللي بيدّي الإلكترونات وبيتآكل.</div>
+        <div class="field ex"><span class="lbl">مثال محلول</span>في خلية الزنك والنحاس: الزنك أنود وبيتآكل، والنحاس كاثود بيترسب عليه نحاس.</div>
+        <div class="field warn"><span class="lbl">خد بالك</span>في الخلية الإلكتروليتية مفيش قاعدة "الأنشط أنود". الأنود هو القطب المتوصل بالقطب الموجب، وهو اللي بيتأكسد برضه.</div>
+      </article>
+      <article class="card" data-src="book">
+        <div class="card-top"><span class="num">٢٥</span><span class="tag book">إضافة من المنهج</span></div>
+        <h3>في التحليل الكهربي: الأنود موجب والكاثود سالب، والأنود برضه اللي بيحصل عنده أكسدة.</h3>
+        <div class="field why"><span class="lbl">ليه؟</span>المصدر الخارجي بيسحب إلكترونات من الأنود (فيبقى موجب) وبيضخها في الكاثود (فيبقى سالب)، فالأكسدة عند الأنود والاختزال عند الكاثود.</div>
+        <div class="field ex"><span class="lbl">مثال محلول</span>تحليل كلوريد النحاس: كلور بيطلع عند الأنود، ونحاس بيترسب عند الكاثود.<span class="fx">Anode: 2Cl- → Cl2 + 2e-   ·   Cathode: Cu2+ + 2e- → Cu</span></div>
+        <div class="field warn"><span class="lbl">خد بالك</span>الجلفانية العكس في الإشارة: الأنود سالب والكاثود موجب. الثابت الوحيد اللي مبيتغيرش: أنود أكسدة، كاثود اختزال.</div>
+      </article>
+      <article class="card" data-src="book">
+        <div class="card-top"><span class="num">٢٦</span><span class="tag book">إضافة من المنهج</span></div>
+        <h3>كتلة المادة المترسبة بتتناسب طرديًا مع كمية الكهرباء، و96500 كولوم بترسّب مكافئ جرامي واحد.</h3>
+        <div class="field why"><span class="lbl">ليه؟</span>كل مكافئ جرامي محتاج عدد أفوجادرو من الإلكترونات، والكمية دي بتساوي 96500 كولوم (فاراداي واحد).</div>
+        <div class="field ex"><span class="lbl">مثال محلول</span>مرور 96500 كولوم في محلول نترات الفضة بيرسّب 108 جم فضة.<span class="fx">m = (M / n) x Q / 96500   ·   Q = I x t</span></div>
+        <div class="field warn"><span class="lbl">خد بالك</span>المكافئ الجرامي = الكتلة المولية ÷ عدد الإلكترونات. وفي مسائل الغازات، مكافئ الغاز ثنائي الذرة بيساوي 11.2 لتر عند الظروف القياسية، مش 22.4.</div>
+      </article>
+      <article class="card" data-src="book">
+        <div class="card-top"><span class="num">٢٧</span><span class="tag book">إضافة من المنهج</span></div>
+        <h3>الحديد بيصدأ في وجود الأكسجين والرطوبة مع بعض، ولو غاب واحد منهم مفيش صدأ.</h3>
+        <div class="field why"><span class="lbl">ليه؟</span>الصدأ خلية جلفانية صغيرة: الماء إلكتروليت والأكسجين العامل المؤكسد اللي بياخد إلكترونات الحديد.</div>
+        <div class="field ex"><span class="lbl">مثال محلول</span>مسمار في أنبوبة جافة مقفولة مبيصدأش، ومسمار في ماء مغلي (منزوع الأكسجين) مبيصدأش، واللي في هواء رطب بيصدأ.</div>
+        <div class="field warn"><span class="lbl">خد بالك</span>الحماية بالفلز الأنشط: جلفنة الحديد بالزنك — الزنك بيتأكسد بدل الحديد. والدهان بيعزل الأكسجين والرطوبة فبيحمي.</div>
+      </article>
+    </div>
+  </section>
+
+  <section class="chapter" id="ch5">
+    <div class="chapter-head"><span class="chapter-num">الباب الخامس</span><h2>الكيمياء العضوية</h2><span class="note">٣ ثوابت</span></div>
+    <div class="cards">
+      <article class="card" data-src="book">
+        <div class="card-top"><span class="num">٢٨</span><span class="tag book">إضافة من المنهج</span></div>
+        <h3>الكحول الأولي بيتأكسد لألدهيد وبعدها لحمض كربوكسيلي. الثانوي بيتأكسد لكيتون. الثالثي مبيتأكسدش.</h3>
+        <div class="field why"><span class="lbl">ليه؟</span>الأكسدة محتاجة هيدروجين على نفس الكربون اللي شايل مجموعة الهيدروكسيل. الكحول الثالثي مفيهوش الهيدروجين ده.</div>
+        <div class="field ex"><span class="lbl">مثال محلول</span>الإيثانول بيتأكسد لإيثانال وبعدها حمض إيثانويك. وبروبان-٢-أول بيتأكسد لبروبانون (كيتون).<span class="fx">C2H5OH → CH3CHO → CH3COOH</span></div>
+        <div class="field warn"><span class="lbl">خد بالك</span>الكيتون مقاوم للأكسدة ومش بيتحول لحمض. والكحول الثالثي زي 2-ميثيل بروبان-2-أول مبيتأكسدش خالص.</div>
+      </article>
+      <article class="card" data-src="book">
+        <div class="card-top"><span class="num">٢٩</span><span class="tag book">إضافة من المنهج</span></div>
+        <h3>الرابطة الأحادية بتعمل استبدال، والرابطة المزدوجة أو الثلاثية بتعمل إضافة.</h3>
+        <div class="field why"><span class="lbl">ليه؟</span>رابطة باي أضعف من سيجما، فبتتكسر بسهولة والذرات بتتضاف على طرفيها من غير ما يتشال أي ذرة.</div>
+        <div class="field ex"><span class="lbl">مثال محلول</span>الميثان مع الكلور في الضوء بيدي كلوروميثان (استبدال). والإيثيلين بيزيل لون ماء البروم (إضافة).<span class="fx">CH4 + Cl2 → CH3Cl + HCl   ·   C2H4 + Br2 → C2H4Br2</span></div>
+        <div class="field warn"><span class="lbl">خد بالك</span>إزالة لون ماء البروم دليل على عدم التشبع، ومبتظهرش مع الألكانات. والألكاينات بتضيف مرتين لأن فيها رابطتين باي.</div>
+      </article>
+      <article class="card" data-src="book">
+        <div class="card-top"><span class="num">٣٠</span><span class="tag book">إضافة من المنهج</span></div>
+        <h3>الفينول أكثر حمضية من الكحولات، وبيتفاعل مع هيدروكسيد الصوديوم.</h3>
+        <div class="field why"><span class="lbl">ليه؟</span>حلقة البنزين بتسحب كثافة الإلكترون من رابطة O-H، فالهيدروجين بيتحرر كأيون هيدروجين أسهل من الكحول.</div>
+        <div class="field ex"><span class="lbl">مثال محلول</span>الفينول + هيدروكسيد الصوديوم → فينوكسيد الصوديوم + ماء. والكشف عنه بمحلول كلوريد الحديد الثلاثي بيدي لون بنفسجي.<span class="fx">C6H5OH + NaOH → C6H5ONa + H2O</span></div>
+        <div class="field warn"><span class="lbl">خد بالك</span>الكحول الإيثيلي مبيتفاعلش مع هيدروكسيد الصوديوم المائي. والفينول حمضي أضعف من الأحماض الكربوكسيلية، فمتخلطوش بيهم.</div>
+      </article>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="footer-inner">
+    <p class="footer-line">زتونة — خلاصة مذاكرة، مش بديل عن الكتاب.</p>
+    <p class="footer-sub">الثوابت: ١٠ من فيديو مستر محمد صلاح (اتظبطت واتحددت حدودها) + ٢٠ من منهج الكيمياء للصف الثالث الثانوي.</p>
+    <p class="src">المحتوى مبني على كتاب الوزارة وكتب المفاهيم الرسمية للصف الثالث الثانوي ٢٠٢٦/٢٠٢٧. القواعد المعدّلة معلّمة بشارة «اتظبطت» عشان تراجعها قبل النشر.</p>
+  </div>
+</footer>
+<script>
+(function(){
+  var root=document.documentElement;
+  var btn=document.getElementById("themeToggle");
+  if(btn){btn.addEventListener("click",function(){
+    var next=root.getAttribute("data-theme")==="dark"?"light":"dark";
+    root.setAttribute("data-theme",next);
+    try{localStorage.setItem("ztona.theme",next);}catch(e){}
+  });}
+  var fbtns=document.querySelectorAll(".fbtn");
+  var cards=document.querySelectorAll(".card");
+  function apply(f){
+    cards.forEach(function(c){
+      var show=(f==="all")||(c.getAttribute("data-src")===f);
+      c.hidden=!show;
+    });
+    document.querySelectorAll(".chapter").forEach(function(ch){
+      var any=ch.querySelectorAll(".card:not([hidden])").length;
+      ch.hidden=any===0;
+    });
+  }
+  fbtns.forEach(function(b){
+    b.addEventListener("click",function(){
+      fbtns.forEach(function(x){x.setAttribute("aria-pressed","false");});
+      b.setAttribute("aria-pressed","true");
+      apply(b.getAttribute("data-filter"));
+    });
+  });
+})();
+</script>
+</body>
+</html>
