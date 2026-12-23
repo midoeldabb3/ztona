@@ -183,6 +183,82 @@
     document.title = "زتونة الكيمياء — تالتة ثانوي";
   }
 
+  /* ---------- خلط ترتيب الاختيارات ----------
+     الاختيارات بتتخلط مرة واحدة عند تحميل الباب، وبمفتاح ثابت للمتصفح،
+     فترتيب السؤال ما بيتغيرش لا في نفس الجلسة ولا لما الطالب يرجع تاني.
+     الإجابة الصح بتفضل مربوطة بنصها: بنعيد ترتيب o و owhy مع بعض، و a بيتحدث،
+     وبنحتفظ بـ _perm (الترتيب الجديد ← مكانه في الأصل) عشان نرقّي أي إجابات محفوظة قديمة. */
+  var LS_SEED = "ztona.shuffle.seed";
+  function shuffleSeed() {
+    var v = null;
+    try { v = localStorage.getItem(LS_SEED); } catch (e) {}
+    if (!v) {
+      v = String(Date.now()) + ":" + Math.random().toString(36).slice(2);
+      try { localStorage.setItem(LS_SEED, v); } catch (e) {}
+    }
+    return v;
+  }
+  function hashStr(str) {
+    var h = 2166136261;
+    for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  function makeRng(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      var t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function shuffleUnit(unit) {
+    if (!unit || unit._shuffled) return unit;
+    var seed = shuffleSeed();
+    (unit.lessons || []).forEach(function (l) {
+      if (!l.exam || !l.exam.length) return;
+      var rand = makeRng(hashStr("ztona|" + seed + "|" + unit.id + "|" + l.id));
+      l.exam.forEach(function (item) {
+        if (!item || !item.o || item.o.length < 2) return;
+        var n = item.o.length;
+        var perm = [];
+        for (var k = 0; k < n; k++) perm.push(k);
+        for (var i = n - 1; i > 0; i--) {
+          var j = Math.floor(rand() * (i + 1));
+          var tmp = perm[i]; perm[i] = perm[j]; perm[j] = tmp;
+        }
+        var o = perm.map(function (k) { return item.o[k]; });
+        var why = item.owhy ? perm.map(function (k) { return item.owhy[k]; }) : item.owhy;
+        var na = perm.indexOf(item.a);
+        item.o = o;
+        if (item.owhy) item.owhy = why;
+        item.a = na < 0 ? 0 : na;
+        item._perm = perm;
+      });
+    });
+    unit._shuffled = true;
+    return unit;
+  }
+  /* ترقية إجابة محفوظة من قبل الخلط: أرقامها كانت على الترتيب الأصلي */
+  function migrateExamRecord(rec, lesson) {
+    if (!rec || rec.v === 2 || !rec.answers) return rec;
+    var fixed = {};
+    Object.keys(rec.answers).forEach(function (k) {
+      var qi = parseInt(k, 10);
+      var item = lesson.exam[qi];
+      var pick = rec.answers[k];
+      if (!item || !item._perm) { fixed[k] = pick; return; }
+      var inv = [];
+      item._perm.forEach(function (orig, npos) { inv[orig] = npos; });
+      var npos = inv[pick];
+      fixed[k] = npos === undefined ? pick : npos;
+    });
+    rec.answers = fixed;
+    rec.v = 2;
+    return rec;
+  }
+
   /* ---------- unit ---------- */
   function renderUnit(id) {
     var meta = (state.index.units || []).filter(function (u) { return String(u.id) === String(id); })[0];
@@ -193,8 +269,8 @@
     fetch(meta.file, { cache: "no-cache" })
       .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
       .then(function (unit) {
-        state.unit = unit;
-        paintUnit(unit);
+        state.unit = shuffleUnit(unit);
+        paintUnit(state.unit);
       })
       .catch(function (e) {
         app.innerHTML = '<div class="empty">مش قادر أحمل محتوى الباب. جرّب تحديث الصفحة.<br><small>' + e.message + "</small></div>";
@@ -628,8 +704,8 @@
     if (!meta) { renderHome(); return; }
     app.innerHTML = '<div class="loading"><div class="spinner"></div>جاري التحميل…</div>';
     fetch(meta.file, { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (unit) {
-      state.unit = unit;
-      renderExam(unit, lessonId);
+      state.unit = shuffleUnit(unit);
+      renderExam(state.unit, lessonId);
     });
   }
 
@@ -699,6 +775,12 @@
     var rec = all[key];
     var now = Date.now();
 
+    if (rec) {
+      var before = JSON.stringify(rec.answers || {}) + "|" + rec.v;
+      rec = migrateExamRecord(rec, lesson);
+      if (JSON.stringify(rec.answers || {}) + "|" + rec.v !== before) { all[key] = rec; saveExams(all); }
+    }
+
     if (rec && !rec.submitted && now >= rec.endsAt) {
       rec = gradeExam(rec, lesson, rec.endsAt);
       all[key] = rec; saveExams(all);
@@ -738,7 +820,7 @@
     document.getElementById("startExam").addEventListener("click", function () {
       var all = loadExams();
       var now = Date.now();
-      all[key] = { startedAt: now, endsAt: now + 20 * 60 * 1000, answers: {}, submitted: false };
+      all[key] = { startedAt: now, endsAt: now + 20 * 60 * 1000, answers: {}, submitted: false, v: 2 };
       saveExams(all);
       renderExam(state.unit, lesson.id);
       jumpTop();
